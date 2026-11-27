@@ -18,101 +18,58 @@
         .back-btn { display: inline-block; margin-bottom: 20px; color: #0c7c7c; text-decoration: none; font-weight: 700; font-size: 1.1rem; background: #e0f2f1; padding: 8px 15px; border-radius: 6px; transition: background 0.3s; }
         .back-btn:hover { background: #b2dfdb; }
 
-        .section-title { text-align: center; color: #0c7c7c; font-size: 2rem; font-weight: 800; margin-bottom: 20px; }
+        .section-title { text-align: center; color: #0c7c7c; font-size: 2rem; font-weight: 800; margin-bottom: 30px; }
 
-        /* --- شريط التحكم (تحديد الكل + زر التحميل) --- */
-        .controls-bar {
-            background-color: white;
-            padding: 15px 20px;
-            border-radius: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 25px;
-            border: 1px solid #e0e0e0;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
-        }
-
-        .select-all-label {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 700;
-            cursor: pointer;
-            font-size: 1.1rem;
-        }
-
-        .select-all-label input[type="checkbox"] {
-            width: 20px;
-            height: 20px;
-            cursor: pointer;
-            accent-color: #0c7c7c;
-        }
-
-        .download-selected-btn {
-            background-color: #f0a500;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 8px;
-            font-weight: 800;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: background 0.3s, transform 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .download-selected-btn:hover {
-            background-color: #d18f00;
-            transform: scale(1.02);
-        }
-
-        /* --- شبكة المناطق --- */
+        /* شبكة المناطق */
         .regions-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px; margin-bottom: 40px; }
         
-        /* حاوية الزر والمربع */
-        .region-item {
-            display: flex;
-            align-items: center;
-            background-color: white;
-            border-radius: 10px;
-            border: 1px solid #e0e0e0;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
-            padding: 10px 15px;
-            transition: all 0.3s ease;
-        }
-        
-        .region-item:hover { border-color: #0c7c7c; box-shadow: 0 8px 15px rgba(12, 124, 124, 0.15); }
-
-        /* مربع الاختيار */
-        .region-item input[type="checkbox"] {
-            width: 22px;
-            height: 22px;
-            margin-left: 15px;
-            cursor: pointer;
-            accent-color: #0c7c7c;
-            flex-shrink: 0;
-        }
-
-        /* زر التحميل الخاص بالمنطقة */
+        /* زر التحميل */
         .region-btn { 
             display: flex; 
             justify-content: space-between; 
             align-items: center; 
+            background-color: white; 
             color: #0c7c7c; 
             text-decoration: none; 
+            padding: 15px 20px; 
+            border-radius: 10px; 
             font-weight: 800; 
-            font-size: 1.05rem; 
-            flex-grow: 1;
+            font-size: 1.1rem; 
+            border: 1px solid #e0e0e0; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03); 
             transition: all 0.3s ease; 
         }
         
-        .region-btn:hover { color: #095a5a; }
-        .region-btn svg { width: 20px; height: 20px; fill: currentColor; }
+        .region-btn:hover { 
+            background-color: #0c7c7c; 
+            color: white; 
+            transform: translateY(-3px); 
+            box-shadow: 0 8px 15px rgba(12, 124, 124, 0.2); 
+        }
 
-        /* --- زر التيليجرام في النهاية --- */
+        /* تنسيق الجزء الخاص بكلمة تحميل والأيقونة */
+        .download-part {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #e0f2f1;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #0c7c7c;
+            transition: all 0.3s ease;
+        }
+
+        /* تغيير لون جزء التحميل عند تمرير الماوس على الزر */
+        .region-btn:hover .download-part {
+            background-color: #f0a500;
+            color: white;
+        }
+
+        .download-part svg { width: 18px; height: 18px; fill: currentColor; }
+
+        /* زر التيليجرام في النهاية */
         .telegram-section { text-align: center; margin-top: 40px; margin-bottom: 20px; }
         .telegram-big-btn { 
             display: inline-flex; align-items: center; justify-content: center; gap: 12px; 
@@ -131,9 +88,9 @@
 
         @media (max-width: 600px) { 
             .regions-grid { grid-template-columns: 1fr; } 
-            .header h1 { font-size: 1.8rem; }
-            .controls-bar { flex-direction: column; gap: 15px; }
+            .header h1 { font-size: 1.8rem; } 
             .telegram-big-btn { font-size: 0.95rem; padding: 15px 20px; }
+            .region-btn { font-size: 1rem; padding: 12px 15px; }
         }
     </style>
 </head>
@@ -149,82 +106,70 @@
 
         <h2 class="section-title">اختر المنطقة التعليمية</h2>
 
-        <!-- شريط التحكم -->
-        <div class="controls-bar">
-            <label class="select-all-label">
-                <input type="checkbox" id="selectAll">
-                تحديد الكل
-            </label>
-            <button class="download-selected-btn" onclick="downloadSelected()">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-                تحميل المحدد
-            </button>
-        </div>
-
         <div class="regions-grid">
             
             <!-- جدة -->
-            <div class="region-item">
-                <input type="checkbox" class="file-checkbox" value="../files/math3-jeddah.pdf">
-                <a href="../files/math3-jeddah.pdf" download class="region-btn">
-                    <span>اختبار مركزي رياضيات جدة</span>
+            <a href="../files/math3-jeddah.pdf" download class="region-btn">
+                <span>اختبار مركزي رياضيات جدة</span>
+                <div class="download-part">
+                    <span>تحميل</span>
                     <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-                </a>
-            </div>
+                </div>
+            </a>
 
             <!-- عسير -->
-            <div class="region-item">
-                <input type="checkbox" class="file-checkbox" value="../files/math3-asir.pdf">
-                <a href="../files/math3-asir.pdf" download class="region-btn">
-                    <span>اختبار مركزي رياضيات عسير</span>
+            <a href="../files/math3-asir.pdf" download class="region-btn">
+                <span>اختبار مركزي رياضيات عسير</span>
+                <div class="download-part">
+                    <span>تحميل</span>
                     <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-                </a>
-            </div>
+                </div>
+            </a>
 
             <!-- الباحة -->
-            <div class="region-item">
-                <input type="checkbox" class="file-checkbox" value="../files/math3-baha.pdf">
-                <a href="../files/math3-baha.pdf" download class="region-btn">
-                    <span>اختبار مركزي رياضيات الباحة</span>
+            <a href="../files/math3-baha.pdf" download class="region-btn">
+                <span>اختبار مركزي رياضيات الباحة</span>
+                <div class="download-part">
+                    <span>تحميل</span>
                     <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-                </a>
-            </div>
+                </div>
+            </a>
 
             <!-- الرياض -->
-            <div class="region-item">
-                <input type="checkbox" class="file-checkbox" value="../files/math3-riyadh.pdf">
-                <a href="../files/math3-riyadh.pdf" download class="region-btn">
-                    <span>اختبار مركزي رياضيات الرياض</span>
+            <a href="../files/math3-riyadh.pdf" download class="region-btn">
+                <span>اختبار مركزي رياضيات الرياض</span>
+                <div class="download-part">
+                    <span>تحميل</span>
                     <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-                </a>
-            </div>
+                </div>
+            </a>
 
             <!-- الحدود الشمالية -->
-            <div class="region-item">
-                <input type="checkbox" class="file-checkbox" value="../files/math3-northern.pdf">
-                <a href="../files/math3-northern.pdf" download class="region-btn">
-                    <span>اختبار مركزي رياضيات الحدود الشمالية</span>
+            <a href="../files/math3-northern.pdf" download class="region-btn">
+                <span>اختبار مركزي رياضيات الحدود الشمالية</span>
+                <div class="download-part">
+                    <span>تحميل</span>
                     <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-                </a>
-            </div>
+                </div>
+            </a>
 
             <!-- الدمام -->
-            <div class="region-item">
-                <input type="checkbox" class="file-checkbox" value="../files/math3-dammam.pdf">
-                <a href="../files/math3-dammam.pdf" download class="region-btn">
-                    <span>اختبار مركزي رياضيات الدمام</span>
+            <a href="../files/math3-dammam.pdf" download class="region-btn">
+                <span>اختبار مركزي رياضيات الدمام</span>
+                <div class="download-part">
+                    <span>تحميل</span>
                     <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-                </a>
-            </div>
+                </div>
+            </a>
 
             <!-- الشرقية -->
-            <div class="region-item">
-                <input type="checkbox" class="file-checkbox" value="../files/math3-sharqia.pdf">
-                <a href="../files/math3-sharqia.pdf" download class="region-btn">
-                    <span>اختبار مركزي رياضيات الشرقية</span>
+            <a href="../files/math3-sharqia.pdf" download class="region-btn">
+                <span>اختبار مركزي رياضيات الشرقية</span>
+                <div class="download-part">
+                    <span>تحميل</span>
                     <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-                </a>
-            </div>
+                </div>
+            </a>
 
         </div>
 
@@ -236,37 +181,6 @@
         </div>
 
     </div>
-
-    <!-- كود JavaScript للتحميل المتعدد -->
-    <script>
-        // تفعيل خيار "تحديد الكل"
-        document.getElementById('selectAll').addEventListener('change', function() {
-            const checkboxes = document.querySelectorAll('.file-checkbox');
-            checkboxes.forEach(cb => cb.checked = this.checked);
-        });
-
-        // وظيفة تحميل الملفات المحددة
-        function downloadSelected() {
-            const checkboxes = document.querySelectorAll('.file-checkbox:checked');
-            
-            if (checkboxes.length === 0) {
-                alert('الرجاء تحديد ملف واحد على الأقل للتحميل.');
-                return;
-            }
-
-            // تحميل الملفات واحداً تلو الآخر (لتجنب حظر المتصفح)
-            checkboxes.forEach((cb, index) => {
-                setTimeout(() => {
-                    const link = document.createElement('a');
-                    link.href = cb.value;
-                    link.setAttribute('download', '');
-                    document.body.appendChild(link);
-                    link.click();
-                    document.body.removeChild(link);
-                }, index * 800); // تأخير 0.8 ثانية بين كل ملف
-            });
-        }
-    </script>
 
 </body>
 </html>
