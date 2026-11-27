@@ -54,7 +54,7 @@
             border-right: 5px solid #f0a500;
             padding: 20px;
             border-radius: 4px;
-            margin-bottom: 40px;
+            margin-bottom: 20px; /* تقليل المسافة السفلية لترك مساحة للزر */
             box-shadow: 0 1px 3px rgba(0,0,0,0.05);
         }
 
@@ -72,7 +72,7 @@
             padding-right: 0;
             color: #444;
             font-weight: 700;
-            font-size: 1.05rem; /* خط مقروء ومناسب */
+            font-size: 1.05rem;
             line-height: 1.8;
         }
 
@@ -91,6 +91,39 @@
             top: -4px;
         }
 
+        /* --- زر التيليجرام الصغير (الوسطي) --- */
+        .small-tg-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .tg-small-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #1da1f2;
+            color: white;
+            text-decoration: none;
+            padding: 8px 20px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 30px;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 4px 10px rgba(29, 161, 242, 0.3);
+        }
+
+        .tg-small-btn:hover {
+            background-color: #0d8bd9;
+            transform: scale(1.05);
+        }
+
+        .tg-small-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+            transform: scaleX(-1);
+        }
+
         /* عنوان القسم */
         .section-title {
             text-align: center;
@@ -100,7 +133,7 @@
             margin-bottom: 30px;
         }
 
-        /* شبكة البطاقات (تتجاوب مع الشاشات) */
+        /* شبكة البطاقات */
         .grid {
             display: grid;
             /* في الكمبيوتر: 3 أعمدة | في الجوال: عمود واحد */
@@ -109,23 +142,27 @@
             margin-bottom: 50px;
         }
 
-        /* البطاقة */
+        /* البطاقة مع التأثيرات والحواف */
         .card {
             background-color: white;
             border-radius: 12px;
             padding: 35px 25px 25px 25px;
             position: relative;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
-            border: 1px solid #eee;
+            /* إضافة حواف وتأثير الظل */
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.04);
             display: flex;
             flex-direction: column;
             align-items: center;
-            transition: transform 0.2s;
+            /* تأثير الحركة */
+            transition: all 0.3s ease;
         }
 
+        /* تأثير عند تمرير الماوس على البطاقة */
         .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(12, 124, 124, 0.15);
+            border-color: #0c7c7c;
         }
 
         /* شارة العام */
@@ -182,10 +219,10 @@
             background-color: #095a5a;
         }
 
-        /* --- قسم زر التيليجرام في النهاية --- */
+        /* --- قسم زر التيليجرام الكبير في النهاية --- */
         .telegram-section {
             text-align: center;
-            margin-top: 30px;
+            margin-top: 20px;
             margin-bottom: 50px;
         }
 
@@ -219,7 +256,7 @@
             transform: scaleX(-1);
         }
 
-        /* حركة النبض المحيطة بالزر */
+        /* حركة النبض المحيطة بالزر الكبير */
         @keyframes pulse-glow {
             0% { box-shadow: 0 0 0 0 rgba(29, 161, 242, 0.7); }
             70% { box-shadow: 0 0 0 20px rgba(29, 161, 242, 0); }
@@ -230,7 +267,7 @@
         @media (max-width: 600px) {
             .header h1 { font-size: 1.8rem; }
             .section-title { font-size: 1.6rem; }
-            .grid { grid-template-columns: 1fr; } /* عمود واحد فقط في الجوال */
+            .grid { grid-template-columns: 1fr; }
             .telegram-big-btn {
                 font-size: 1.1rem;
                 padding: 15px 30px;
@@ -247,6 +284,7 @@
     </header>
 
     <div class="container">
+        
         <!-- صندوق الملاحظات -->
         <div class="notes-box">
             <div class="notes-title">
@@ -259,10 +297,20 @@
             </ul>
         </div>
 
+        <!-- زر التيليجرام الصغير (المكان المشار إليه بالخط الأسود) -->
+        <div class="small-tg-container">
+            <a href="https://t.me/testsbnk" target="_blank" class="tg-small-btn">
+                <span>تابعنا على قناة التيليجرام</span>
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.223-.548.223l.188-2.85 5.18-4.68c.223-.198-.054-.308-.346-.11l-6.4 4.03-2.76-.86c-.6-.188-.61-.6.125-.89l10.78-4.16c.5-.182.94.11.78.89z"/>
+                </svg>
+            </a>
+        </div>
+
         <!-- عنوان القسم -->
         <h2 class="section-title">اختر الصف الدراسي</h2>
 
-        <!-- شبكة البطاقات بالترتيب المطلوب -->
+        <!-- شبكة البطاقات -->
         <div class="grid">
             
             <!-- 1. ثالث ابتدائي -->
@@ -323,9 +371,9 @@
 
         </div>
 
-        <!-- زر التيليجرام في نهاية الصفحة -->
+        <!-- زر التيليجرام الكبير في النهاية -->
         <div class="telegram-section">
-            <a href="https://t.me/oobcnc" target="_blank" class="telegram-big-btn">
+            <a href="https://t.me/testsbnk" target="_blank" class="telegram-big-btn">
                 <span>انضم الى قناتنا تيليجرام</span>
                 <svg viewBox="0 0 24 24">
                     <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.223-.548.223l.188-2.85 5.18-4.68c.223-.198-.054-.308-.346-.11l-6.4 4.03-2.76-.86c-.6-.188-.61-.6.125-.89l10.78-4.16c.5-.182.94.11.78.89z"/>
