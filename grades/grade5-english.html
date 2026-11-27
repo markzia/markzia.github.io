@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نماذج اللغة الإنجليزية - خامس ابتدائي - اختبارات مركزية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+        body { background-color: #fafafa; color: #333; padding-bottom: 50px; }
+        
+        .header { background-color: #0c7c7c; color: white; text-align: center; padding: 25px 20px; margin-bottom: 25px; }
+        .header h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 5px; }
+        .header p { font-size: 1.1rem; font-weight: 700; }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+        
+        .back-btn { display: inline-block; margin-bottom: 20px; color: #0c7c7c; text-decoration: none; font-weight: 700; font-size: 1.1rem; background: #e0f2f1; padding: 8px 15px; border-radius: 6px; transition: background 0.3s; }
+        .back-btn:hover { background: #b2dfdb; }
+
+        .section-title { text-align: center; color: #0c7c7c; font-size: 2rem; font-weight: 800; margin-bottom: 30px; }
+
+        /* شبكة المناطق */
+        .regions-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px; margin-bottom: 40px; }
+        
+        /* زر التحميل */
+        .region-btn { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            background-color: white; 
+            color: #0c7c7c; 
+            text-decoration: none; 
+            padding: 15px 20px; 
+            border-radius: 10px; 
+            font-weight: 800; 
+            font-size: 1.1rem; 
+            border: 1px solid #e0e0e0; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03); 
+            transition: all 0.3s ease; 
+        }
+        
+        .region-btn:hover { 
+            background-color: #0c7c7c; 
+            color: white; 
+            transform: translateY(-3px); 
+            box-shadow: 0 8px 15px rgba(12, 124, 124, 0.2); 
+        }
+
+        /* تنسيق الجزء الخاص بكلمة تحميل والأيقونة */
+        .download-part {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #e0f2f1;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #0c7c7c;
+            transition: all 0.3s ease;
+        }
+
+        /* تغيير لون جزء التحميل عند تمرير الماوس على الزر */
+        .region-btn:hover .download-part {
+            background-color: #f0a500;
+            color: white;
+        }
+
+        .download-part svg { width: 18px; height: 18px; fill: currentColor; }
+
+        /* زر التيليجرام في النهاية */
+        .telegram-section { text-align: center; margin-top: 40px; margin-bottom: 20px; }
+        .telegram-big-btn { 
+            display: inline-flex; align-items: center; justify-content: center; gap: 12px; 
+            background-color: #1da1f2; color: white; text-decoration: none; padding: 15px 30px; 
+            font-size: 1.1rem; font-weight: 800; border-radius: 50px; position: relative; 
+            animation: pulse-glow 2s infinite; transition: background-color 0.3s; line-height: 1.5;
+        }
+        .telegram-big-btn:hover { background-color: #0d8bd9; animation: none; box-shadow: 0 0 20px #1da1f2; }
+        .telegram-big-btn svg { width: 28px; height: 28px; fill: currentColor; transform: scaleX(-1); flex-shrink: 0; }
+
+        @keyframes pulse-glow { 
+            0% { box-shadow: 0 0 0 0 rgba(29, 161, 242, 0.7); } 
+            70% { box-shadow: 0 0 0 20px rgba(29, 161, 242, 0); } 
+            100% { box-shadow: 0 0 0 0 rgba(29, 161, 242, 0); } 
+        }
+
+        @media (max-width: 600px) { 
+            .regions-grid { grid-template-columns: 1fr; } 
+            .header h1 { font-size: 1.8rem; } 
+            .telegram-big-btn { font-size: 0.95rem; padding: 15px 20px; }
+            .region-btn { font-size: 1rem; padding: 12px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <h1>اختبارات مركزية</h1>
+        <p>نماذج اختبارات اللغة الإنجليزية - خامس ابتدائي</p>
+    </header>
+
+    <div class="container">
+        <!-- زر العودة لصفحة المواد الخاصة بالصف الخامس -->
+        <a href="grade5" class="back-btn">⬅ العودة للمواد</a>
+
+        <h2 class="section-title">اختر المنطقة التعليمية</h2>
+
+        <div class="regions-grid">
+            
+            <!-- القصيم -->
+            <a href="../files/english5-qassim.pdf" download class="region-btn">
+                <span>اختبار مركزي انجليزي القصيم</span>
+                <div class="download-part">
+                    <span>تحميل</span>
+                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                </div>
+            </a>
+
+            <!-- حائل -->
+            <a href="../files/english5-hail.pdf" download class="region-btn">
+                <span>اختبار مركزي انجليزي حائل</span>
+                <div class="download-part">
+                    <span>تحميل</span>
+                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                </div>
+            </a>
+
+        </div>
+
+        <!-- زر التيليجرام -->
+        <div class="telegram-section">
+            <a href="https://t.me/oobcnc" target="_blank" class="telegram-big-btn">
+                <span>باقي الاختبارات والنماذج تجدونها على قناة التليجرام</span>
+                <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.223-.548.223l.188-2.85 5.18-4.68c.223-.198-.054-.308-.346-.11l-6.4 4.03-2.76-.86c-.6-.188-.61-.6.125-.89l10.78-4.16c.5-.182.94.11.78.89z"/></svg>
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>
