@@ -1,17 +1,23 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#075c42">
 
 <title>أرشيف الاختبارات الرئيسية</title>
 
-<meta name="description" content="أرشيف الاختبارات الرئيسية لجميع الصفوف الدراسية، نماذج اختبارات وملفات تعليمية للطلاب والمعلمين.">
+<meta name="description" content="أرشيف الاختبارات الرئيسية للمرحلة الابتدائية والمتوسطة، نماذج اختبارات لجميع الصفوف والمواد الدراسية.">
+
+<meta name="theme-color" content="#075c42">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
+
 :root {
     --primary: #08734e;
     --primary-dark: #07583d;
@@ -49,7 +55,7 @@ button, input {
 /* Header */
 
 header {
-    background: var(--white);
+    background: white;
     border-bottom: 1px solid var(--border);
 }
 
@@ -103,164 +109,4 @@ header {
     width: 230px;
     height: 230px;
     border: 35px solid rgba(255,255,255,.07);
-    border-radius: 50%;
-    left: -60px;
-    top: -100px;
-}
-
-.hero h1 {
-    font-size: 30px;
-    font-weight: 800;
-    margin-bottom: 12px;
-}
-
-.hero p {
-    font-size: 16px;
-    line-height: 1.9;
-    color: rgba(255,255,255,.85);
-    max-width: 600px;
-}
-
-.hero-badge {
-    display: inline-block;
-    background: rgba(255,255,255,.15);
-    padding: 7px 14px;
-    border-radius: 30px;
-    font-size: 13px;
-    margin-bottom: 17px;
-}
-
-/* Search */
-
-.search-box {
-    margin: 25px 0 35px;
-    position: relative;
-}
-
-.search-box input {
-    width: 100%;
-    height: 58px;
-    border: 1px solid var(--border);
-    background: white;
-    border-radius: 14px;
-    padding: 0 52px 0 18px;
-    font-size: 16px;
-    outline: none;
-    transition: .2s;
-}
-
-.search-box input:focus {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(8,115,78,.08);
-}
-
-.search-icon {
-    position: absolute;
-    right: 18px;
-    top: 17px;
-    font-size: 20px;
-    color: var(--muted);
-}
-
-/* Section */
-
-.section-title {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-}
-
-.section-title h2 {
-    font-size: 22px;
-    font-weight: 800;
-}
-
-.section-title span {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-/* Grades */
-
-.grades-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-}
-
-.grade-card {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 22px 17px;
-    cursor: pointer;
-    transition: .2s;
-    text-align: right;
-}
-
-.grade-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--primary);
-    box-shadow: 0 8px 25px rgba(0,0,0,.04);
-}
-
-.grade-icon {
-    width: 48px;
-    height: 48px;
-    background: var(--primary-light);
-    border-radius: 13px;
-    display: grid;
-    place-items: center;
-    font-size: 24px;
-    margin-bottom: 15px;
-}
-
-.grade-card h3 {
-    font-size: 17px;
-    margin-bottom: 7px;
-}
-
-.grade-card p {
-    font-size: 13px;
-    color: var(--muted);
-}
-
-.arrow {
-    float: left;
-    color: var(--primary);
-    font-size: 19px;
-}
-
-/* Content pages */
-
-.content-page {
-    display: none;
-    margin-top: 35px;
-}
-
-.content-page.active {
-    display: block;
-}
-
-.back-button {
-    border: 0;
-    background: var(--primary-light);
-    color: var(--primary);
-    padding: 10px 17px;
-    border-radius: 10px;
-    cursor: pointer;
-    font-weight: 700;
-    margin-bottom: 25px;
-}
-
-.subjects-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-}
-
-.subject-card {
-    background: white;
-    border: 1px solid var(--border);
-    padding: 23px
+    border-radius: 50
