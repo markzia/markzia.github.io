@@ -17,22 +17,22 @@
         }
 
         body {
-            background-color: #f8f9fa;
+            background-color: #fafafa; /* لون خلفية فاتح جداً مطابق للصورة */
             color: #333;
-            padding-bottom: 80px; /* مساحة للزر العائم */
+            padding-bottom: 80px; 
         }
 
         /* الشريط العلوي (الهيدر) */
         .header {
-            background-color: #0d7a7a;
+            background-color: #0c7c7c; /* اللون الأخضر المزرق الداكن */
             color: white;
             text-align: center;
-            padding: 30px 20px;
-            margin-bottom: 20px;
+            padding: 25px 20px;
+            margin-bottom: 25px;
         }
 
         .header h1 {
-            font-size: 2.2rem;
+            font-size: 2rem;
             font-weight: 800;
             margin-bottom: 5px;
         }
@@ -44,19 +44,19 @@
 
         /* حاوية المحتوى */
         .container {
-            max-width: 1200px;
+            max-width: 1100px;
             margin: 0 auto;
             padding: 0 20px;
         }
 
         /* صندوق الملاحظات */
         .notes-box {
-            background-color: #fff9e6;
-            border-right: 5px solid #f0a500;
-            padding: 15px 20px;
-            border-radius: 8px;
+            background-color: #fffdf5; /* لون أصفر فاتح جداً */
+            border-right: 5px solid #f0a500; /* الشريط البرتقالي على اليمين */
+            padding: 20px;
+            border-radius: 4px;
             margin-bottom: 40px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
         }
 
         .notes-title {
@@ -71,10 +71,10 @@
         .notes-box ul {
             list-style: none;
             padding-right: 0;
-            color: #555;
+            color: #444;
             font-weight: 700;
             font-size: 0.95rem;
-            line-height: 1.6;
+            line-height: 1.8;
         }
 
         .notes-box li {
@@ -85,7 +85,7 @@
 
         .notes-box li::before {
             content: "•";
-            color: #333;
+            color: #444;
             position: absolute;
             right: 0;
             font-size: 1.2rem;
@@ -95,7 +95,7 @@
         /* عنوان القسم */
         .section-title {
             text-align: center;
-            color: #0d7a7a;
+            color: #0c7c7c;
             font-size: 1.8rem;
             font-weight: 800;
             margin-bottom: 30px;
@@ -105,48 +105,42 @@
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 25px;
+            gap: 20px;
         }
 
         /* البطاقة */
         .card {
             background-color: white;
-            border-radius: 12px;
-            padding: 20px;
+            border-radius: 10px;
+            padding: 25px 20px 20px 20px;
             position: relative;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            border: 1px solid #eee;
-            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            border: 1px solid #f0f0f0;
             display: flex;
             flex-direction: column;
             align-items: center;
         }
 
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
-        }
-
         /* شارة العام */
         .badge {
             position: absolute;
-            top: 10px;
-            left: 10px;
-            background-color: #f0a500;
+            top: 15px;
+            left: 15px;
+            background-color: #f0a500; /* برتقالي */
             color: white;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 700;
+            padding: 3px 12px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 800;
         }
 
         /* عنوان البطاقة */
         .card h3 {
-            color: #0d7a7a;
-            font-size: 1.4rem;
+            color: #0c7c7c;
+            font-size: 1.5rem;
             font-weight: 800;
             margin-top: 15px;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
         }
 
         /* تفاصيل البطاقة */
@@ -154,7 +148,7 @@
             color: #777;
             font-size: 0.95rem;
             font-weight: 500;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
             display: flex;
             align-items: center;
             gap: 5px;
@@ -163,7 +157,7 @@
         /* زر عرض المواد */
         .btn {
             width: 100%;
-            background-color: #0d7a7a;
+            background-color: #0c7c7c;
             color: white;
             text-decoration: none;
             text-align: center;
@@ -183,30 +177,31 @@
         .floating-btn {
             position: fixed;
             bottom: 20px;
-            left: 20px;
-            background-color: #0ea5e9;
+            left: 20px; /* في الصورة يظهر على اليسار */
+            background-color: #1da1f2; /* أزرق فاتح */
             color: white;
             text-decoration: none;
-            padding: 12px 20px;
+            padding: 10px 20px;
             border-radius: 30px;
             font-weight: 700;
             font-size: 0.95rem;
             display: flex;
             align-items: center;
             gap: 8px;
-            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.4);
+            box-shadow: 0 4px 12px rgba(29, 161, 242, 0.4);
             transition: background-color 0.2s;
             z-index: 1000;
         }
 
         .floating-btn:hover {
-            background-color: #0284c7;
+            background-color: #0d8bd9;
         }
 
         .floating-btn svg {
             width: 20px;
             height: 20px;
             fill: currentColor;
+            transform: scaleX(-1); /* عكس اتجاه أيقونة التيليجرام لتناسب العربية */
         }
 
         /* استجابة الشاشات الصغيرة */
@@ -216,9 +211,6 @@
             }
             .header h1 {
                 font-size: 1.8rem;
-            }
-            .header p {
-                font-size: 1rem;
             }
         }
     </style>
@@ -252,83 +244,83 @@
             
             <!-- ثالث ابتدائي -->
             <div class="card">
-                <div class="badge">1445هـ</div>
+                <div class="badge">1447هـ</div>
                 <h3>ثالث ابتدائي</h3>
                 <div class="card-details">
                     <span>🏫</span> الصف: ثالث ابتدائي
                 </div>
-                <a href="grades/3-primary.html" class="btn">عرض المواد</a>
+                <a href="https://t.me/testsbnk" target="_blank" class="btn">عرض المواد</a>
             </div>
 
             <!-- رابع ابتدائي -->
             <div class="card">
-                <div class="badge">1445هـ</div>
+                <div class="badge">1447هـ</div>
                 <h3>رابع ابتدائي</h3>
                 <div class="card-details">
                     <span>🏫</span> الصف: رابع ابتدائي
                 </div>
-                <a href="grades/4-primary.html" class="btn">عرض المواد</a>
+                <a href="https://t.me/testsbnk" target="_blank" class="btn">عرض المواد</a>
             </div>
 
             <!-- خامس ابتدائي -->
             <div class="card">
-                <div class="badge">1445هـ</div>
+                <div class="badge">1447هـ</div>
                 <h3>خامس ابتدائي</h3>
                 <div class="card-details">
                     <span>🏫</span> الصف: خامس ابتدائي
                 </div>
-                <a href="grades/5-primary.html" class="btn">عرض المواد</a>
+                <a href="https://t.me/testsbnk" target="_blank" class="btn">عرض المواد</a>
             </div>
 
             <!-- سادس ابتدائي -->
             <div class="card">
-                <div class="badge">1445هـ</div>
+                <div class="badge">1447هـ</div>
                 <h3>سادس ابتدائي</h3>
                 <div class="card-details">
                     <span>🏫</span> الصف: سادس ابتدائي
                 </div>
-                <a href="grades/6-primary.html" class="btn">عرض المواد</a>
+                <a href="https://t.me/testsbnk" target="_blank" class="btn">عرض المواد</a>
             </div>
 
             <!-- أول متوسط -->
             <div class="card">
-                <div class="badge">1445هـ</div>
+                <div class="badge">1447هـ</div>
                 <h3>أول متوسط</h3>
                 <div class="card-details">
                     <span>🏫</span> الصف: أول متوسط
                 </div>
-                <a href="grades/1-intermediate.html" class="btn">عرض المواد</a>
+                <a href="https://t.me/testsbnk" target="_blank" class="btn">عرض المواد</a>
             </div>
 
             <!-- ثاني متوسط -->
             <div class="card">
-                <div class="badge">1445هـ</div>
+                <div class="badge">1447هـ</div>
                 <h3>ثاني متوسط</h3>
                 <div class="card-details">
                     <span>🏫</span> الصف: ثاني متوسط
                 </div>
-                <a href="grades/2-intermediate.html" class="btn">عرض المواد</a>
+                <a href="https://t.me/testsbnk" target="_blank" class="btn">عرض المواد</a>
             </div>
 
             <!-- ثالث متوسط -->
             <div class="card">
-                <div class="badge">1445هـ</div>
+                <div class="badge">1447هـ</div>
                 <h3>ثالث متوسط</h3>
                 <div class="card-details">
                     <span>🏫</span> الصف: ثالث متوسط
                 </div>
-                <a href="grades/3-intermediate.html" class="btn">عرض المواد</a>
+                <a href="https://t.me/testsbnk" target="_blank" class="btn">عرض المواد</a>
             </div>
 
         </div>
     </div>
 
     <!-- الزر العائم لقناة تيليجرام -->
-    <a href="https://t.me/اسم_قناتك_هنا" target="_blank" class="floating-btn">
+    <a href="https://t.me/testsbnk" target="_blank" class="floating-btn">
+        <span>انضم إلى قناتنا</span>
         <svg viewBox="0 0 24 24">
             <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.223-.548.223l.188-2.85 5.18-4.68c.223-.198-.054-.308-.346-.11l-6.4 4.03-2.76-.86c-.6-.188-.61-.6.125-.89l10.78-4.16c.5-.182.94.11.78.89z"/>
         </svg>
-        انضم إلى قناتنا
     </a>
 
 </body>
