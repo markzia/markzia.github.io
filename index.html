@@ -43,25 +43,25 @@
 
         /* حاوية المحتوى */
         .container {
-            max-width: 1100px;
+            max-width: 1000px;
             margin: 0 auto;
-            padding: 0 15px;
+            padding: 0 20px;
         }
 
         /* صندوق الملاحظات */
         .notes-box {
             background-color: #fffdf5;
             border-right: 5px solid #f0a500;
-            padding: 15px 20px;
+            padding: 20px;
             border-radius: 4px;
-            margin-bottom: 30px;
+            margin-bottom: 40px;
             box-shadow: 0 1px 3px rgba(0,0,0,0.05);
         }
 
         .notes-title {
             color: #888;
             font-size: 0.9rem;
-            margin-bottom: 10px;
+            margin-bottom: 15px;
             display: flex;
             align-items: center;
             gap: 5px;
@@ -72,14 +72,14 @@
             padding-right: 0;
             color: #444;
             font-weight: 700;
-            font-size: 0.9rem;
-            line-height: 1.7;
+            font-size: 1.05rem; /* خط مقروء ومناسب */
+            line-height: 1.8;
         }
 
         .notes-box li {
             position: relative;
-            padding-right: 15px;
-            margin-bottom: 5px;
+            padding-right: 20px;
+            margin-bottom: 10px;
         }
 
         .notes-box li::before {
@@ -87,34 +87,35 @@
             color: #444;
             position: absolute;
             right: 0;
-            font-size: 1.2rem;
-            top: -2px;
+            font-size: 1.5rem;
+            top: -4px;
         }
 
         /* عنوان القسم */
         .section-title {
             text-align: center;
             color: #0c7c7c;
-            font-size: 1.8rem;
+            font-size: 2rem;
             font-weight: 800;
-            margin-bottom: 25px;
+            margin-bottom: 30px;
         }
 
-        /* شبكة البطاقات (3 أعمدة دائماً) */
+        /* شبكة البطاقات (تتجاوب مع الشاشات) */
         .grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
+            /* في الكمبيوتر: 3 أعمدة | في الجوال: عمود واحد */
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
             margin-bottom: 50px;
         }
 
         /* البطاقة */
         .card {
             background-color: white;
-            border-radius: 8px;
-            padding: 25px 15px 15px 15px;
+            border-radius: 12px;
+            padding: 35px 25px 25px 25px;
             position: relative;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
             border: 1px solid #eee;
             display: flex;
             flex-direction: column;
@@ -123,43 +124,43 @@
         }
 
         .card:hover {
-            transform: translateY(-3px);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
         }
 
         /* شارة العام */
         .badge {
             position: absolute;
-            top: 8px;
-            left: 8px;
+            top: 15px;
+            left: 15px;
             background-color: #f0a500;
             color: white;
-            padding: 3px 8px;
-            border-radius: 4px;
-            font-size: 0.75rem;
+            padding: 5px 15px;
+            border-radius: 6px;
+            font-size: 0.9rem;
             font-weight: 800;
         }
 
         /* عنوان البطاقة */
         .card h3 {
             color: #0c7c7c;
-            font-size: 1.3rem;
+            font-size: 1.6rem;
             font-weight: 800;
             margin-top: 10px;
-            margin-bottom: 8px;
+            margin-bottom: 15px;
             text-align: center;
         }
 
         /* تفاصيل البطاقة */
         .card-details {
             color: #777;
-            font-size: 0.85rem;
+            font-size: 1.05rem;
             font-weight: 500;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 5px;
-            text-align: center;
+            gap: 8px;
         }
 
         /* زر عرض المواد */
@@ -169,10 +170,10 @@
             color: white;
             text-decoration: none;
             text-align: center;
-            padding: 8px 10px;
-            border-radius: 6px;
+            padding: 12px;
+            border-radius: 8px;
             font-weight: 700;
-            font-size: 0.95rem;
+            font-size: 1.1rem;
             transition: background-color 0.2s;
             display: block;
         }
@@ -181,23 +182,23 @@
             background-color: #095a5a;
         }
 
-        /* --- زر التيليجرام الكبير والمتحرك --- */
+        /* --- قسم زر التيليجرام في النهاية --- */
         .telegram-section {
             text-align: center;
-            margin-top: 20px;
-            margin-bottom: 40px;
+            margin-top: 30px;
+            margin-bottom: 50px;
         }
 
         .telegram-big-btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            gap: 12px;
             background-color: #1da1f2;
             color: white;
             text-decoration: none;
-            padding: 15px 35px;
-            font-size: 1.2rem;
+            padding: 18px 45px;
+            font-size: 1.3rem;
             font-weight: 800;
             border-radius: 50px;
             position: relative;
@@ -212,8 +213,8 @@
         }
 
         .telegram-big-btn svg {
-            width: 24px;
-            height: 24px;
+            width: 28px;
+            height: 28px;
             fill: currentColor;
             transform: scaleX(-1);
         }
@@ -221,55 +222,18 @@
         /* حركة النبض المحيطة بالزر */
         @keyframes pulse-glow {
             0% { box-shadow: 0 0 0 0 rgba(29, 161, 242, 0.7); }
-            70% { box-shadow: 0 0 0 15px rgba(29, 161, 242, 0); }
+            70% { box-shadow: 0 0 0 20px rgba(29, 161, 242, 0); }
             100% { box-shadow: 0 0 0 0 rgba(29, 161, 242, 0); }
         }
 
-        /* --- إعدادات خاصة بالجوال (لإبقاء 3 بطاقات) --- */
-        @media (max-width: 768px) {
-            .header h1 { font-size: 1.6rem; }
-            .header p { font-size: 0.9rem; }
-            .section-title { font-size: 1.4rem; margin-bottom: 15px; }
-            
-            .grid {
-                gap: 8px; /* تقليل المسافة بين البطاقات */
-            }
-            
-            .card {
-                padding: 20px 5px 10px 5px; /* تقليل الحواف الداخلية */
-            }
-            
-            .badge {
-                top: 4px;
-                left: 4px;
-                font-size: 0.6rem;
-                padding: 2px 5px;
-            }
-            
-            .card h3 {
-                font-size: 0.85rem; /* تصغير عنوان الصف */
-                margin-top: 5px;
-                margin-bottom: 5px;
-            }
-            
-            .card-details {
-                font-size: 0.65rem; /* تصغير نص التفاصيل */
-                margin-bottom: 10px;
-                gap: 2px;
-            }
-            
-            .btn {
-                font-size: 0.7rem; /* تصغير زر عرض المواد */
-                padding: 6px 2px;
-            }
-
+        /* استجابة الشاشات الصغيرة (الجوال) */
+        @media (max-width: 600px) {
+            .header h1 { font-size: 1.8rem; }
+            .section-title { font-size: 1.6rem; }
+            .grid { grid-template-columns: 1fr; } /* عمود واحد فقط في الجوال */
             .telegram-big-btn {
-                font-size: 1rem;
-                padding: 12px 25px;
-            }
-            .telegram-big-btn svg {
-                width: 20px;
-                height: 20px;
+                font-size: 1.1rem;
+                padding: 15px 30px;
             }
         }
     </style>
@@ -298,54 +262,10 @@
         <!-- عنوان القسم -->
         <h2 class="section-title">اختر الصف الدراسي</h2>
 
-        <!-- شبكة البطاقات (الترتيب من اليمين لليسار كما في الصورة) -->
+        <!-- شبكة البطاقات بالترتيب المطلوب -->
         <div class="grid">
             
-            <!-- الصف الأول (من اليمين) -->
-            <div class="card">
-                <div class="badge">1447هـ</div>
-                <h3>ثالث متوسط</h3>
-                <div class="card-details"><span>🏫</span> الصف: ثالث متوسط</div>
-                <a href="https://t.me/testsbnk" target="_blank" class="btn">عرض المواد</a>
-            </div>
-
-            <div class="card">
-                <div class="badge">1447هـ</div>
-                <h3>ثاني متوسط</h3>
-                <div class="card-details"><span>🏫</span> الصف: ثاني متوسط</div>
-                <a href="https://t.me/testsbnk" target="_blank" class="btn">عرض المواد</a>
-            </div>
-
-            <div class="card">
-                <div class="badge">1447هـ</div>
-                <h3>أول متوسط</h3>
-                <div class="card-details"><span>🏫</span> الصف: أول متوسط</div>
-                <a href="https://t.me/testsbnk" target="_blank" class="btn">عرض المواد</a>
-            </div>
-
-            <!-- الصف الثاني (من اليمين) -->
-            <div class="card">
-                <div class="badge">1447هـ</div>
-                <h3>سادس ابتدائي</h3>
-                <div class="card-details"><span>🏫</span> الصف: سادس ابتدائي</div>
-                <a href="https://t.me/testsbnk" target="_blank" class="btn">عرض المواد</a>
-            </div>
-
-            <div class="card">
-                <div class="badge">1447هـ</div>
-                <h3>خامس ابتدائي</h3>
-                <div class="card-details"><span>🏫</span> الصف: خامس ابتدائي</div>
-                <a href="https://t.me/testsbnk" target="_blank" class="btn">عرض المواد</a>
-            </div>
-
-            <div class="card">
-                <div class="badge">1447هـ</div>
-                <h3>رابع ابتدائي</h3>
-                <div class="card-details"><span>🏫</span> الصف: رابع ابتدائي</div>
-                <a href="https://t.me/testsbnk" target="_blank" class="btn">عرض المواد</a>
-            </div>
-
-            <!-- الصف الثالث (من اليمين) -->
+            <!-- 1. ثالث ابتدائي -->
             <div class="card">
                 <div class="badge">1447هـ</div>
                 <h3>ثالث ابتدائي</h3>
@@ -353,9 +273,57 @@
                 <a href="https://t.me/testsbnk" target="_blank" class="btn">عرض المواد</a>
             </div>
 
+            <!-- 2. رابع ابتدائي -->
+            <div class="card">
+                <div class="badge">1447هـ</div>
+                <h3>رابع ابتدائي</h3>
+                <div class="card-details"><span>🏫</span> الصف: رابع ابتدائي</div>
+                <a href="https://t.me/testsbnk" target="_blank" class="btn">عرض المواد</a>
+            </div>
+
+            <!-- 3. خامس ابتدائي -->
+            <div class="card">
+                <div class="badge">1447هـ</div>
+                <h3>خامس ابتدائي</h3>
+                <div class="card-details"><span>🏫</span> الصف: خامس ابتدائي</div>
+                <a href="https://t.me/testsbnk" target="_blank" class="btn">عرض المواد</a>
+            </div>
+
+            <!-- 4. سادس ابتدائي -->
+            <div class="card">
+                <div class="badge">1447هـ</div>
+                <h3>سادس ابتدائي</h3>
+                <div class="card-details"><span>🏫</span> الصف: سادس ابتدائي</div>
+                <a href="https://t.me/testsbnk" target="_blank" class="btn">عرض المواد</a>
+            </div>
+
+            <!-- 5. أول متوسط -->
+            <div class="card">
+                <div class="badge">1447هـ</div>
+                <h3>أول متوسط</h3>
+                <div class="card-details"><span>🏫</span> الصف: أول متوسط</div>
+                <a href="https://t.me/testsbnk" target="_blank" class="btn">عرض المواد</a>
+            </div>
+
+            <!-- 6. ثاني متوسط -->
+            <div class="card">
+                <div class="badge">1447هـ</div>
+                <h3>ثاني متوسط</h3>
+                <div class="card-details"><span>🏫</span> الصف: ثاني متوسط</div>
+                <a href="https://t.me/testsbnk" target="_blank" class="btn">عرض المواد</a>
+            </div>
+
+            <!-- 7. ثالث متوسط -->
+            <div class="card">
+                <div class="badge">1447هـ</div>
+                <h3>ثالث متوسط</h3>
+                <div class="card-details"><span>🏫</span> الصف: ثالث متوسط</div>
+                <a href="https://t.me/testsbnk" target="_blank" class="btn">عرض المواد</a>
+            </div>
+
         </div>
 
-        <!-- زر التيليجرام الكبير المتحرك -->
+        <!-- زر التيليجرام في نهاية الصفحة -->
         <div class="telegram-section">
             <a href="https://t.me/oobcnc" target="_blank" class="telegram-big-btn">
                 <span>انضم الى قناتنا تيليجرام</span>
