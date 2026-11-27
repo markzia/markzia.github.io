@@ -7,51 +7,68 @@
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
     
     <style>
+        /* إعدادات عامة */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
         body { background-color: #fafafa; color: #333; padding-bottom: 50px; }
         
+        /* الشريط العلوي (الهيدر) */
         .header { background-color: #0c7c7c; color: white; text-align: center; padding: 25px 20px; margin-bottom: 25px; }
         .header h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 5px; }
         .header p { font-size: 1.1rem; font-weight: 700; }
         
-        /* تنسيق رابط الصفحة الرئيسية */
+        /* تنسيق رابط الصفحة الرئيسية داخل الهيدر */
         .header h1 a { color: white; text-decoration: none; transition: opacity 0.3s; }
         .header h1 a:hover { opacity: 0.8; }
         
+        /* حاوية المحتوى */
         .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
         
+        /* صندوق الملاحظات */
         .notes-box { background-color: #fffdf5; border-right: 5px solid #f0a500; padding: 20px; border-radius: 4px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
         .notes-title { color: #888; font-size: 0.9rem; margin-bottom: 15px; display: flex; align-items: center; gap: 5px; }
         .notes-box ul { list-style: none; padding-right: 0; color: #444; font-weight: 700; font-size: 1.05rem; line-height: 1.8; }
         .notes-box li { position: relative; padding-right: 20px; margin-bottom: 10px; }
         .notes-box li::before { content: "•"; color: #444; position: absolute; right: 0; font-size: 1.5rem; top: -4px; }
         
+        /* زر التيليجرام الأوسط */
         .small-tg-container { text-align: center; margin-bottom: 30px; }
         .tg-small-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background-color: #1da1f2; color: white; text-decoration: none; padding: 10px 25px; font-size: 1rem; font-weight: 700; border-radius: 30px; animation: pulse-glow 2s infinite; transition: background-color 0.3s; }
         .tg-small-btn:hover { background-color: #0d8bd9; animation: none; box-shadow: 0 0 15px #1da1f2; }
         .tg-small-btn svg { width: 18px; height: 18px; fill: currentColor; transform: scaleX(-1); }
         
+        /* عنوان القسم */
         .section-title { text-align: center; color: #0c7c7c; font-size: 2rem; font-weight: 800; margin-bottom: 30px; }
         
+        /* شبكة البطاقات */
         .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; margin-bottom: 50px; }
         
+        /* البطاقة */
         .card { background-color: white; border-radius: 12px; padding: 35px 25px 25px 25px; position: relative; border: 1px solid #e0e0e0; box-shadow: 0 5px 15px rgba(0,0,0,0.04); display: flex; flex-direction: column; align-items: center; transition: all 0.3s ease; }
         .card:hover { transform: translateY(-8px); box-shadow: 0 12px 25px rgba(12, 124, 124, 0.15); border-color: #0c7c7c; }
         
+        /* شارة العام */
         .badge { position: absolute; top: 15px; left: 15px; background-color: #f0a500; color: white; padding: 5px 15px; border-radius: 6px; font-size: 0.9rem; font-weight: 800; }
+        
+        /* عنوان البطاقة */
         .card h3 { color: #0c7c7c; font-size: 1.6rem; font-weight: 800; margin-top: 10px; margin-bottom: 15px; text-align: center; }
+        
+        /* تفاصيل البطاقة */
         .card-details { color: #777; font-size: 1.05rem; font-weight: 500; margin-bottom: 25px; display: flex; align-items: center; justify-content: center; gap: 8px; }
         
+        /* زر عرض المواد */
         .btn { width: 100%; background-color: #0c7c7c; color: white; text-decoration: none; text-align: center; padding: 12px; border-radius: 8px; font-weight: 700; font-size: 1.1rem; transition: background-color 0.2s; display: block; }
         .btn:hover { background-color: #095a5a; }
         
+        /* زر التيليجرام الكبير في النهاية */
         .telegram-section { text-align: center; margin-top: 20px; margin-bottom: 50px; }
         .telegram-big-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; background-color: #1da1f2; color: white; text-decoration: none; padding: 18px 45px; font-size: 1.3rem; font-weight: 800; border-radius: 50px; position: relative; animation: pulse-glow 2s infinite; transition: background-color 0.3s; }
         .telegram-big-btn:hover { background-color: #0d8bd9; animation: none; box-shadow: 0 0 20px #1da1f2; }
         .telegram-big-btn svg { width: 28px; height: 28px; fill: currentColor; transform: scaleX(-1); }
         
+        /* حركة النبض */
         @keyframes pulse-glow { 0% { box-shadow: 0 0 0 0 rgba(29, 161, 242, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(29, 161, 242, 0); } 100% { box-shadow: 0 0 0 0 rgba(29, 161, 242, 0); } }
         
+        /* استجابة الجوال */
         @media (max-width: 600px) {
             .header h1 { font-size: 1.8rem; }
             .section-title { font-size: 1.6rem; }
@@ -63,12 +80,12 @@
 <body>
 
     <header class="header">
-        <!-- الرابط المحدث هنا -->
         <h1><a href="https://nmadji.github.io">نماذجي</a></h1>
         <p>اكبر ارشيف للاختبارات الوزارية</p>
     </header>
 
     <div class="container">
+        
         <div class="notes-box">
             <div class="notes-title"><span>ملاحظات هامة 📝</span></div>
             <ul>
@@ -88,55 +105,71 @@
         <h2 class="section-title">اختر الصف الدراسي</h2>
 
         <div class="grid">
-            <!-- الصفوف -->
+            
+            <!-- 1. ثالث ابتدائي -->
             <div class="card">
                 <div class="badge">1447هـ</div>
                 <h3>ثالث ابتدائي</h3>
                 <div class="card-details"><span>🏫</span> الصف: ثالث ابتدائي</div>
-                <a href="grades/grade3.html" class="btn">عرض المواد</a>
+                <a href="grades/grade3" class="btn">عرض المواد</a>
             </div>
 
+            <!-- 2. رابع ابتدائي -->
             <div class="card">
                 <div class="badge">1447هـ</div>
                 <h3>رابع ابتدائي</h3>
                 <div class="card-details"><span>🏫</span> الصف: رابع ابتدائي</div>
-                <a href="grades/grade4.html" class="btn">عرض المواد</a>
+                <a href="grades/grade4" class="btn">عرض المواد</a>
             </div>
 
+            <!-- 3. خامس ابتدائي -->
             <div class="card">
                 <div class="badge">1447هـ</div>
                 <h3>خامس ابتدائي</h3>
                 <div class="card-details"><span>🏫</span> الصف: خامس ابتدائي</div>
-                <a href="grades/grade5.html" class="btn">عرض المواد</a>
+                <a href="grades/grade5" class="btn">عرض المواد</a>
             </div>
 
+            <!-- 4. سادس ابتدائي -->
             <div class="card">
                 <div class="badge">1447هـ</div>
                 <h3>سادس ابتدائي</h3>
                 <div class="card-details"><span>🏫</span> الصف: سادس ابتدائي</div>
-                <a href="grades/grade6.html" class="btn">عرض المواد</a>
+                <a href="grades/grade6" class="btn">عرض المواد</a>
             </div>
 
+            <!-- 5. أول متوسط -->
             <div class="card">
                 <div class="badge">1447هـ</div>
                 <h3>أول متوسط</h3>
                 <div class="card-details"><span>🏫</span> الصف: أول متوسط</div>
-                <a href="grades/grade7.html" class="btn">عرض المواد</a>
+                <a href="grades/grade7" class="btn">عرض المواد</a>
             </div>
 
+            <!-- 6. ثاني متوسط -->
             <div class="card">
                 <div class="badge">1447هـ</div>
                 <h3>ثاني متوسط</h3>
                 <div class="card-details"><span>🏫</span> الصف: ثاني متوسط</div>
-                <a href="grades/grade8.html" class="btn">عرض المواد</a>
+                <a href="grades/grade8" class="btn">عرض المواد</a>
             </div>
 
+            <!-- 7. ثالث متوسط -->
             <div class="card">
                 <div class="badge">1447هـ</div>
                 <h3>ثالث متوسط</h3>
                 <div class="card-details"><span>🏫</span> الصف: ثالث متوسط</div>
-                <a href="grades/grade9.html" class="btn">عرض المواد</a>
+                <a href="grades/grade9" class="btn">عرض المواد</a>
             </div>
+
+            <!-- 8. بنك الاختبارات (القسم الجديد) -->
+            <div class="card">
+                <div class="badge">1447هـ</div>
+                <h3>بنك الاختبارات</h3>
+                <div class="card-details"><span>🗂️</span> نماذج شاملة لجميع المراحل</div>
+                <a href="https://www.madtiy.net/examf1/" target="_blank" class="btn">زيارة البنك</a>
+            </div>
+
         </div>
 
         <div class="telegram-section">
