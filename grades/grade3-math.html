@@ -24,13 +24,53 @@
 
         .section-title { text-align: center; color: #0c7c7c; font-size: 2rem; font-weight: 800; margin-bottom: 30px; }
 
-        .regions-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px; margin-bottom: 50px; }
+        .regions-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px; margin-bottom: 40px; }
         
         .region-btn { display: flex; justify-content: space-between; align-items: center; background-color: white; color: #0c7c7c; text-decoration: none; padding: 18px 25px; border-radius: 10px; font-weight: 800; font-size: 1.1rem; border: 1px solid #e0e0e0; box-shadow: 0 4px 10px rgba(0,0,0,0.03); transition: all 0.3s ease; }
         .region-btn:hover { background-color: #0c7c7c; color: white; transform: translateY(-3px); box-shadow: 0 8px 15px rgba(12, 124, 124, 0.2); }
         .region-btn svg { width: 24px; height: 24px; fill: currentColor; }
 
-        @media (max-width: 600px) { .regions-grid { grid-template-columns: 1fr; } .header h1 { font-size: 1.8rem; } }
+        /* --- تنسيق زر التيليجرام في النهاية --- */
+        .telegram-section { text-align: center; margin-top: 40px; margin-bottom: 20px; }
+        
+        .telegram-big-btn { 
+            display: inline-flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 12px; 
+            background-color: #1da1f2; 
+            color: white; 
+            text-decoration: none; 
+            padding: 15px 30px; 
+            font-size: 1.1rem; 
+            font-weight: 800; 
+            border-radius: 50px; 
+            position: relative; 
+            animation: pulse-glow 2s infinite; 
+            transition: background-color 0.3s; 
+            text-align: center;
+            line-height: 1.5;
+        }
+        
+        .telegram-big-btn:hover { 
+            background-color: #0d8bd9; 
+            animation: none; 
+            box-shadow: 0 0 20px #1da1f2; 
+        }
+        
+        .telegram-big-btn svg { width: 28px; height: 28px; fill: currentColor; transform: scaleX(-1); flex-shrink: 0; }
+
+        @keyframes pulse-glow { 
+            0% { box-shadow: 0 0 0 0 rgba(29, 161, 242, 0.7); } 
+            70% { box-shadow: 0 0 0 20px rgba(29, 161, 242, 0); } 
+            100% { box-shadow: 0 0 0 0 rgba(29, 161, 242, 0); } 
+        }
+
+        @media (max-width: 600px) { 
+            .regions-grid { grid-template-columns: 1fr; } 
+            .header h1 { font-size: 1.8rem; } 
+            .telegram-big-btn { font-size: 0.95rem; padding: 15px 20px; }
+        }
     </style>
 </head>
 <body>
@@ -43,38 +83,64 @@
 
     <div class="container">
         <!-- زر العودة لصفحة المواد الخاصة بالصف الثالث -->
-        <a href="grade3.html" class="back-btn">⬅ العودة للمواد</a>
+        <a href="grade3" class="back-btn">⬅ العودة للمواد</a>
 
         <h2 class="section-title">اختر المنطقة التعليمية</h2>
 
         <div class="regions-grid">
             
-            <a href="../files/math3-sharqia.pdf" download class="region-btn">
-                <span>المنطقة الشرقية</span>
+            <!-- جدة -->
+            <a href="../files/math3-jeddah.pdf" download class="region-btn">
+                <span>اختبار مركزي رياضيات جدة</span>
                 <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
             </a>
 
-            <a href="../files/math3-jazan.pdf" download class="region-btn">
-                <span>منطقة جازان</span>
-                <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-            </a>
-
-            <a href="../files/math3-riyadh.pdf" download class="region-btn">
-                <span>منطقة الرياض</span>
-                <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-            </a>
-            
-            <a href="../files/math3-makkah.pdf" download class="region-btn">
-                <span>منطقة مكة المكرمة</span>
-                <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-            </a>
-
+            <!-- عسير -->
             <a href="../files/math3-asir.pdf" download class="region-btn">
-                <span>منطقة عسير</span>
+                <span>اختبار مركزي رياضيات عسير</span>
+                <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+            </a>
+
+            <!-- الباحة -->
+            <a href="../files/math3-baha.pdf" download class="region-btn">
+                <span>اختبار مركزي رياضيات الباحة</span>
+                <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+            </a>
+
+            <!-- الرياض -->
+            <a href="../files/math3-riyadh.pdf" download class="region-btn">
+                <span>اختبار مركزي رياضيات الرياض</span>
+                <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+            </a>
+
+            <!-- الحدود الشمالية -->
+            <a href="../files/math3-northern.pdf" download class="region-btn">
+                <span>اختبار مركزي رياضيات الحدود الشمالية</span>
+                <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+            </a>
+
+            <!-- الدمام -->
+            <a href="../files/math3-dammam.pdf" download class="region-btn">
+                <span>اختبار مركزي رياضيات الدمام</span>
+                <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+            </a>
+
+            <!-- الشرقية -->
+            <a href="../files/math3-sharqia.pdf" download class="region-btn">
+                <span>اختبار مركزي رياضيات الشرقية</span>
                 <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
             </a>
 
         </div>
+
+        <!-- زر التيليجرام في نهاية المواد -->
+        <div class="telegram-section">
+            <a href="https://t.me/oobcnc" target="_blank" class="telegram-big-btn">
+                <span>باقي الاختبارات والنماذج تجدونها على قناتنا بالتليجرام ❤️</span>
+                <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.223-.548.223l.188-2.85 5.18-4.68c.223-.198-.054-.308-.346-.11l-6.4 4.03-2.76-.86c-.6-.188-.61-.6.125-.89l10.78-4.16c.5-.182.94.11.78.89z"/></svg>
+            </a>
+        </div>
+
     </div>
 
 </body>
