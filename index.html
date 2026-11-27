@@ -54,7 +54,7 @@
             border-right: 5px solid #f0a500;
             padding: 20px;
             border-radius: 4px;
-            margin-bottom: 20px; /* تقليل المسافة السفلية لترك مساحة للزر */
+            margin-bottom: 20px;
             box-shadow: 0 1px 3px rgba(0,0,0,0.05);
         }
 
@@ -91,7 +91,7 @@
             top: -4px;
         }
 
-        /* --- زر التيليجرام الصغير (الوسطي) --- */
+        /* --- زر التيليجرام الأوسط (تمت إضافة التأثير له) --- */
         .small-tg-container {
             text-align: center;
             margin-bottom: 30px;
@@ -100,21 +100,24 @@
         .tg-small-btn {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
             background-color: #1da1f2;
             color: white;
             text-decoration: none;
-            padding: 8px 20px;
-            font-size: 0.95rem;
+            padding: 10px 25px;
+            font-size: 1rem;
             font-weight: 700;
             border-radius: 30px;
-            transition: background-color 0.3s, transform 0.2s;
-            box-shadow: 0 4px 10px rgba(29, 161, 242, 0.3);
+            /* إضافة تأثير النبض */
+            animation: pulse-glow 2s infinite;
+            transition: background-color 0.3s;
         }
 
         .tg-small-btn:hover {
             background-color: #0d8bd9;
-            transform: scale(1.05);
+            animation: none; /* إيقاف الحركة عند التمرير */
+            box-shadow: 0 0 15px #1da1f2;
         }
 
         .tg-small-btn svg {
@@ -148,13 +151,11 @@
             border-radius: 12px;
             padding: 35px 25px 25px 25px;
             position: relative;
-            /* إضافة حواف وتأثير الظل */
             border: 1px solid #e0e0e0;
             box-shadow: 0 5px 15px rgba(0,0,0,0.04);
             display: flex;
             flex-direction: column;
             align-items: center;
-            /* تأثير الحركة */
             transition: all 0.3s ease;
         }
 
@@ -256,10 +257,10 @@
             transform: scaleX(-1);
         }
 
-        /* حركة النبض المحيطة بالزر الكبير */
+        /* حركة النبض المحيطة بالأزرار */
         @keyframes pulse-glow {
             0% { box-shadow: 0 0 0 0 rgba(29, 161, 242, 0.7); }
-            70% { box-shadow: 0 0 0 20px rgba(29, 161, 242, 0); }
+            70% { box-shadow: 0 0 0 15px rgba(29, 161, 242, 0); }
             100% { box-shadow: 0 0 0 0 rgba(29, 161, 242, 0); }
         }
 
@@ -297,9 +298,9 @@
             </ul>
         </div>
 
-        <!-- زر التيليجرام الصغير (المكان المشار إليه بالخط الأسود) -->
+        <!-- زر التيليجرام الأوسط (بالتأثير الجديد) -->
         <div class="small-tg-container">
-            <a href="https://t.me/testsbnk" target="_blank" class="tg-small-btn">
+            <a href="https://t.me/oobcnc" target="_blank" class="tg-small-btn">
                 <span>تابعنا على قناة التيليجرام</span>
                 <svg viewBox="0 0 24 24">
                     <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.223-.548.223l.188-2.85 5.18-4.68c.223-.198-.054-.308-.346-.11l-6.4 4.03-2.76-.86c-.6-.188-.61-.6.125-.89l10.78-4.16c.5-.182.94.11.78.89z"/>
