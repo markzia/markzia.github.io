@@ -16,6 +16,16 @@
         .header h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 5px; }
         .header p { font-size: 1.1rem; font-weight: 700; }
         
+        /* تنسيق رابط الصفحة الرئيسية داخل الهيدر */
+        .header h1 a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+        .header h1 a:hover {
+            opacity: 0.8; /* تأثير بسيط عند تمرير الماوس */
+        }
+        
         /* حاوية المحتوى */
         .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
         
@@ -75,9 +85,10 @@
 </head>
 <body>
 
-    <!-- الهيدر -->
+    <!-- الهيدر مع الرابط الجديد -->
     <header class="header">
-        <h1>نماذجي</h1>
+        <!-- تم جعل الكلمة رابطاً يشير للصفحة الرئيسية -->
+        <h1><a href="https://nmdji.github.io/">نماذجي</a></h1>
         <p>اكبر ارشيف للاختبارات الوزارية</p>
     </header>
 
@@ -112,7 +123,6 @@
                 <div class="badge">1447هـ</div>
                 <h3>ثالث ابتدائي</h3>
                 <div class="card-details"><span>🏫</span> الصف: ثالث ابتدائي</div>
-                <!-- تم تغيير الرابط هنا -->
                 <a href="grades/grade3.html" class="btn">عرض المواد</a>
             </div>
 
@@ -121,7 +131,6 @@
                 <div class="badge">1447هـ</div>
                 <h3>رابع ابتدائي</h3>
                 <div class="card-details"><span>🏫</span> الصف: رابع ابتدائي</div>
-                <!-- تم تغيير الرابط هنا -->
                 <a href="grades/grade4.html" class="btn">عرض المواد</a>
             </div>
 
@@ -130,7 +139,6 @@
                 <div class="badge">1447هـ</div>
                 <h3>خامس ابتدائي</h3>
                 <div class="card-details"><span>🏫</span> الصف: خامس ابتدائي</div>
-                <!-- تم تغيير الرابط هنا -->
                 <a href="grades/grade5.html" class="btn">عرض المواد</a>
             </div>
 
@@ -139,7 +147,6 @@
                 <div class="badge">1447هـ</div>
                 <h3>سادس ابتدائي</h3>
                 <div class="card-details"><span>🏫</span> الصف: سادس ابتدائي</div>
-                <!-- تم تغيير الرابط هنا -->
                 <a href="grades/grade6.html" class="btn">عرض المواد</a>
             </div>
 
@@ -148,7 +155,6 @@
                 <div class="badge">1447هـ</div>
                 <h3>أول متوسط</h3>
                 <div class="card-details"><span>🏫</span> الصف: أول متوسط</div>
-                <!-- تم تغيير الرابط هنا -->
                 <a href="grades/grade7.html" class="btn">عرض المواد</a>
             </div>
 
@@ -157,7 +163,6 @@
                 <div class="badge">1447هـ</div>
                 <h3>ثاني متوسط</h3>
                 <div class="card-details"><span>🏫</span> الصف: ثاني متوسط</div>
-                <!-- تم تغيير الرابط هنا -->
                 <a href="grades/grade8.html" class="btn">عرض المواد</a>
             </div>
 
@@ -166,7 +171,6 @@
                 <div class="badge">1447هـ</div>
                 <h3>ثالث متوسط</h3>
                 <div class="card-details"><span>🏫</span> الصف: ثالث متوسط</div>
-                <!-- تم تغيير الرابط هنا -->
                 <a href="grades/grade9.html" class="btn">عرض المواد</a>
             </div>
 
