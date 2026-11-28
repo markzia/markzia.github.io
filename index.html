@@ -9,10 +9,10 @@
     <style>
         /* إعدادات عامة */
         :root {
-            --bg: #f1f5f9; /* رمادي فاتح جداً */
-            --primary: #0f766e; /* أخضر مزرق داكن */
+            --bg: #f1f5f9;
+            --primary: #0f766e;
             --primary-light: #14b8a6;
-            --accent: #f59e0b; /* برتقالي/أصفر */
+            --accent: #f59e0b;
             --text-dark: #1e293b;
             --text-muted: #64748b;
             --card-bg: #ffffff;
@@ -25,10 +25,9 @@
             color: var(--text-dark); 
             padding-bottom: 50px;
             background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
-            background-size: 24px 24px; /* نمط نقاط خلفي خفيف */
+            background-size: 24px 24px;
         }
         
-        /* الحاوية الرئيسية */
         .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 
         /* الهيدر المحدث */
@@ -44,23 +43,45 @@
             position: relative;
             overflow: hidden;
         }
-        /* عنصر زخرفي في الهيدر */
+        
         .header::before {
             content: ''; position: absolute; top: -50px; right: -50px;
             width: 200px; height: 200px; background: rgba(255,255,255,0.1);
             border-radius: 50%;
         }
-        .header h1 { font-size: 2.6rem; font-weight: 800; margin-bottom: 8px; position: relative; z-index: 1; letter-spacing: -1px;}
+
+        /* تأثير اللمعان على العنوان الرئيسي */
+        .header h1 { 
+            font-size: 2.6rem; 
+            font-weight: 800; 
+            margin-bottom: 8px; 
+            position: relative; 
+            z-index: 1; 
+            letter-spacing: -1px;
+            /* كود اللمعان */
+            background: linear-gradient(to left, #ffffff 20%, #99f6e4 40%, #99f6e4 60%, #ffffff 80%);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shine 3s linear infinite;
+        }
+        
         .header p { font-size: 1.1rem; font-weight: 500; color: #ccfbf1; position: relative; z-index: 1; }
 
-        /* صندوق الملاحظات (تصميم حديث) */
+        /* تأثير حركة اللمعان */
+        @keyframes shine {
+            to { background-position: -200% center; }
+        }
+
+        /* صندوق الملاحظات */
         .notes-box { 
             background-color: var(--card-bg);
             border: 2px solid #e2e8f0;
             padding: 20px 25px; 
             border-radius: 16px; 
             margin-bottom: 30px; 
-            box-shadow: 4px 4px 0px #e2e8f0; /* ظل حاد */
+            box-shadow: 4px 4px 0px #e2e8f0;
             display: flex; gap: 15px; align-items: flex-start;
         }
         .notes-icon { font-size: 1.8rem; line-height: 1; }
@@ -68,22 +89,26 @@
         .notes-content li { position: relative; padding-right: 20px; margin-bottom: 8px; }
         .notes-content li::before { content: "•"; color: var(--accent); font-weight: bold; position: absolute; right: 0; font-size: 1.5rem; top: -4px; }
         
-        /* أزرار التيليجرام العلوية */
+        /* زر التيليجرام العلوي (دائري مع تأثير النبض) */
         .tg-top-wrapper { text-align: center; margin-bottom: 40px; }
         .tg-top-btn { 
             display: inline-flex; align-items: center; gap: 10px; 
             background-color: #1da1f2; color: white; text-decoration: none; 
             padding: 12px 25px; font-weight: 700; font-size: 1.05rem;
-            border-radius: 12px;
+            border-radius: 50px; /* جعله دائري */
             transition: all 0.2s;
-            box-shadow: 0 4px 0 #0d8bd9; /* ظل حاد للأسفل */
+            animation: pulse-glow 2s infinite; /* تأثير النبض */
         }
-        .tg-top-btn:hover { transform: translateY(2px); box-shadow: 0 2px 0 #0d8bd9; }
+        .tg-top-btn:hover { 
+            animation: none; 
+            box-shadow: 0 0 20px #1da1f2; 
+            transform: scale(1.05);
+        }
         .tg-top-btn svg { width: 20px; height: 20px; fill: currentColor; transform: scaleX(-1); }
         
         /* عنوان القسم */
         .section-title { 
-            text-align: right; /* محاذاة لليمين كأنها لوحة تحكم */
+            text-align: right;
             color: var(--text-dark); font-size: 1.8rem; font-weight: 800; 
             margin-bottom: 25px; display: flex; align-items: center; gap: 10px;
         }
@@ -92,7 +117,7 @@
         /* شبكة البطاقات */
         .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; margin-bottom: 60px; }
         
-        /* البطاقة (تصميم Bento / Neo-brutalism) */
+        /* البطاقة */
         .card { 
             background-color: var(--card-bg); 
             border: 2px solid #e2e8f0;
@@ -100,26 +125,28 @@
             padding: 25px; 
             display: flex; flex-direction: column;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
-            box-shadow: 6px 6px 0px #e2e8f0; /* الظل الحاد المميز */
+            box-shadow: 6px 6px 0px #e2e8f0; 
             position: relative;
+            overflow: hidden; /* لمنع خروج تأثير اللمعان */
         }
         
         .card:hover { 
             transform: translate(-4px, -4px); 
-            box-shadow: 10px 10px 0px rgba(20, 184, 166, 0.2); /* يتمدد الظل عند التمرير */
+            box-shadow: 10px 10px 0px rgba(20, 184, 166, 0.2); 
             border-color: var(--primary-light);
         }
         
-        /* شارة العام (أعلى اليسار) */
+        /* شارة العام */
         .badge { 
             position: absolute; top: 0; left: 0; 
             background-color: var(--accent); 
             color: white; padding: 6px 16px; 
             border-bottom-right-radius: 16px; border-top-left-radius: 14px;
             font-size: 0.85rem; font-weight: 800; 
+            z-index: 2;
         }
         
-        /* رأس البطاقة (أيقونة + اسم الصف) */
+        /* رأس البطاقة */
         .card-header { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; margin-top: 10px; }
         .card-icon-box {
             width: 50px; height: 50px;
@@ -130,7 +157,18 @@
         }
         .card:hover .card-icon-box { background-color: var(--primary); color: white; }
         
-        .card h3 { color: var(--text-dark); font-size: 1.5rem; font-weight: 800; }
+        /* تأثير اللمعان على عناوين الصفوف */
+        .card h3 { 
+            font-size: 1.5rem; 
+            font-weight: 800; 
+            /* كود اللمعان */
+            background: linear-gradient(to left, #1e293b 20%, #14b8a6 40%, #14b8a6 60%, #1e293b 80%);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shine 4s linear infinite;
+        }
         
         /* تفاصيل البطاقة */
         .card-details { color: var(--text-muted); font-size: 0.95rem; font-weight: 500; margin-bottom: 25px; display: flex; align-items: center; gap: 8px; }
@@ -138,7 +176,7 @@
         
         /* زر عرض المواد */
         .btn { 
-            margin-top: auto; /* يدفع الزر للأسفل دائماً */
+            margin-top: auto; 
             width: 100%; 
             background-color: var(--primary); 
             color: white; text-decoration: none; text-align: center; 
@@ -150,25 +188,38 @@
         }
         .btn:hover { background-color: var(--primary-light); }
         
-        /* زر التيليجرام الكبير في النهاية */
+        /* زر التيليجرام الكبير في النهاية (دائري مع تأثير النبض) */
         .telegram-section { text-align: center; margin-top: 30px; margin-bottom: 50px; }
         .telegram-big-btn { 
             display: inline-flex; align-items: center; justify-content: center; gap: 12px; 
             background-color: #1da1f2; color: white; text-decoration: none; 
-            padding: 16px 45px; font-size: 1.2rem; font-weight: 800; 
-            border-radius: 16px; transition: all 0.3s;
-            box-shadow: 0 8px 0 #0d8bd9; /* ظل سميك حاد */
+            padding: 18px 45px; font-size: 1.2rem; font-weight: 800; 
+            border-radius: 50px; /* جعله دائري */
+            transition: all 0.3s;
             position: relative;
+            animation: pulse-glow 2s infinite; /* تأثير النبض */
         }
-        .telegram-big-btn:hover { transform: translateY(4px); box-shadow: 0 4px 0 #0d8bd9; }
+        .telegram-big-btn:hover { 
+            animation: none; 
+            box-shadow: 0 0 25px #1da1f2; 
+            transform: scale(1.05);
+        }
         .telegram-big-btn svg { width: 26px; height: 26px; fill: currentColor; transform: scaleX(-1); }
         
+        /* حركة النبض (Pulse) */
+        @keyframes pulse-glow { 
+            0% { box-shadow: 0 0 0 0 rgba(29, 161, 242, 0.7); } 
+            70% { box-shadow: 0 0 0 15px rgba(29, 161, 242, 0); } 
+            100% { box-shadow: 0 0 0 0 rgba(29, 161, 242, 0); } 
+        }
+
         /* استجابة الجوال */
         @media (max-width: 600px) {
             .header h1 { font-size: 2rem; }
             .grid { grid-template-columns: 1fr; gap: 20px; }
             .telegram-big-btn { font-size: 1.05rem; padding: 15px 30px; width: 100%; box-sizing: border-box; }
             .notes-box { flex-direction: column; gap: 10px; }
+            .card h3 { font-size: 1.3rem; }
         }
     </style>
 </head>
