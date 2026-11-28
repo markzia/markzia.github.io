@@ -50,14 +50,17 @@
             border-radius: 50%;
         }
 
-        /* العنوان الرئيسي: كبير وواضح مع تأثير اللمعان */
+        /* إصلاح العنوان الرئيسي: إضافة ارتفاع للسطر وحواف علوية */
         .header h1 { 
-            font-size: 3rem; /* تكبير الخط */
-            font-weight: 900; /* زيادة سماكة الخط */
+            font-size: 3rem; 
+            font-weight: 900; 
             margin-bottom: 8px; 
             position: relative; 
             z-index: 1; 
             letter-spacing: -1px;
+            line-height: 1.4; /* لحل مشكلة القطع */
+            padding-top: 10px; /* لحل مشكلة القطع */
+            padding-bottom: 10px; /* لحل مشكلة القطع */
             /* كود اللمعان */
             background: linear-gradient(to left, #ffffff 20%, #99f6e4 40%, #99f6e4 60%, #ffffff 80%);
             background-size: 200% auto;
@@ -65,13 +68,10 @@
             -webkit-background-clip: text;
             background-clip: text;
             animation: shine 3s linear infinite;
-            /* إضافة ظل خفيف لزيادة الوضوح */
-            text-shadow: 0px 2px 4px rgba(0,0,0,0.1);
         }
         
         .header p { font-size: 1.15rem; font-weight: 500; color: #ccfbf1; position: relative; z-index: 1; }
 
-        /* تأثير حركة اللمعان */
         @keyframes shine {
             to { background-position: -200% center; }
         }
@@ -91,7 +91,7 @@
         .notes-content li { position: relative; padding-right: 20px; margin-bottom: 8px; }
         .notes-content li::before { content: "•"; color: var(--accent); font-weight: bold; position: absolute; right: 0; font-size: 1.5rem; top: -4px; }
         
-        /* زر التيليجرام العلوي (دائري مع تأثير النبض) */
+        /* زر التيليجرام العلوي */
         .tg-top-wrapper { text-align: center; margin-bottom: 40px; }
         .tg-top-btn { 
             display: inline-flex; align-items: center; gap: 10px; 
@@ -159,10 +159,13 @@
         }
         .card:hover .card-icon-box { background-color: var(--primary); color: white; }
         
-        /* عناوين الصفوف: كبيرة وواضحة مع تأثير اللمعان */
+        /* إصلاح عناوين الصفوف: إضافة ارتفاع للسطر وحواف علوية */
         .card h3 { 
-            font-size: 1.8rem; /* تكبير الخط */
-            font-weight: 900; /* زيادة سماكة الخط */
+            font-size: 1.8rem; 
+            font-weight: 900; 
+            line-height: 1.4; /* لحل مشكلة القطع */
+            padding-top: 5px; /* لحل مشكلة القطع */
+            padding-bottom: 5px; /* لحل مشكلة القطع */
             /* كود اللمعان */
             background: linear-gradient(to left, #1e293b 20%, #0d9488 40%, #0d9488 60%, #1e293b 80%);
             background-size: 200% auto;
@@ -170,7 +173,6 @@
             -webkit-background-clip: text;
             background-clip: text;
             animation: shine 4s linear infinite;
-            text-shadow: 0px 1px 2px rgba(0,0,0,0.05);
         }
         
         /* تفاصيل البطاقة */
@@ -191,7 +193,7 @@
         }
         .btn:hover { background-color: var(--primary-light); }
         
-        /* زر التيليجرام الكبير في النهاية (دائري مع تأثير النبض) */
+        /* زر التيليجرام الكبير في النهاية */
         .telegram-section { text-align: center; margin-top: 30px; margin-bottom: 50px; }
         .telegram-big-btn { 
             display: inline-flex; align-items: center; justify-content: center; gap: 12px; 
@@ -236,7 +238,6 @@
 
     <div class="container">
         
-        <!-- الملاحظات -->
         <div class="notes-box">
             <div class="notes-icon">📌</div>
             <div class="notes-content">
@@ -248,7 +249,6 @@
             </div>
         </div>
 
-        <!-- زر التيليجرام العلوي -->
         <div class="tg-top-wrapper">
             <a href="https://t.me/oobcnc" target="_blank" class="tg-top-btn">
                 <span>تابعنا على قناة التيليجرام</span>
@@ -260,7 +260,6 @@
 
         <div class="grid">
             
-            <!-- ثالث ابتدائي -->
             <div class="card">
                 <div class="badge">1447هـ</div>
                 <div class="card-header">
@@ -273,7 +272,6 @@
                 <a href="grades/grade3" class="btn">عرض المواد</a>
             </div>
 
-            <!-- رابع ابتدائي -->
             <div class="card">
                 <div class="badge">1447هـ</div>
                 <div class="card-header">
@@ -286,7 +284,6 @@
                 <a href="grades/grade4" class="btn">عرض المواد</a>
             </div>
 
-            <!-- خامس ابتدائي -->
             <div class="card">
                 <div class="badge">1447هـ</div>
                 <div class="card-header">
@@ -299,7 +296,6 @@
                 <a href="grades/grade5" class="btn">عرض المواد</a>
             </div>
 
-            <!-- سادس ابتدائي -->
             <div class="card">
                 <div class="badge">1447هـ</div>
                 <div class="card-header">
@@ -312,7 +308,6 @@
                 <a href="grades/grade6" class="btn">عرض المواد</a>
             </div>
 
-            <!-- أول متوسط -->
             <div class="card">
                 <div class="badge">1447هـ</div>
                 <div class="card-header">
@@ -325,7 +320,6 @@
                 <a href="grades/grade7" class="btn">عرض المواد</a>
             </div>
 
-            <!-- ثاني متوسط -->
             <div class="card">
                 <div class="badge">1447هـ</div>
                 <div class="card-header">
@@ -338,7 +332,6 @@
                 <a href="grades/grade8" class="btn">عرض المواد</a>
             </div>
 
-            <!-- ثالث متوسط -->
             <div class="card">
                 <div class="badge">1447هـ</div>
                 <div class="card-header">
@@ -353,7 +346,6 @@
 
         </div>
 
-        <!-- زر التيليجرام السفلي -->
         <div class="telegram-section">
             <a href="https://t.me/oobcnc" target="_blank" class="telegram-big-btn">
                 <span>انضم الى قناتنا في تيليجرام</span>
