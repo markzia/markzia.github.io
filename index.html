@@ -7,168 +7,168 @@
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
     
     <style>
-        /* إعدادات عامة وألوان أساسية */
+        /* إعدادات عامة */
         :root {
-            --primary: #0d9488; /* لون أخضر مزرق محدث */
-            --primary-dark: #0f766e;
-            --secondary: #f59e0b;
-            --bg-color: #f8fafc; /* رمادي فاتح جداً مريح للعين */
-            --text-main: #334155;
+            --bg: #f1f5f9; /* رمادي فاتح جداً */
+            --primary: #0f766e; /* أخضر مزرق داكن */
+            --primary-light: #14b8a6;
+            --accent: #f59e0b; /* برتقالي/أصفر */
+            --text-dark: #1e293b;
             --text-muted: #64748b;
+            --card-bg: #ffffff;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
         
         body { 
-            background-color: var(--bg-color); 
-            color: var(--text-main); 
-            padding-bottom: 50px; 
-            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
-            background-size: 20px 20px; /* خلفية بنقاط خفيفة جداً */
+            background-color: var(--bg); 
+            color: var(--text-dark); 
+            padding-bottom: 50px;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 24px 24px; /* نمط نقاط خلفي خفيف */
         }
         
-        /* الشريط العلوي (الهيدر) */
+        /* الحاوية الرئيسية */
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+        /* الهيدر المحدث */
         .header { 
-            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            background: var(--primary);
             color: white; 
             text-align: center; 
-            padding: 40px 20px; 
+            padding: 40px 20px 50px 20px; 
             margin-bottom: 30px; 
-            box-shadow: 0 4px 20px rgba(13, 148, 136, 0.3);
-            border-bottom-left-radius: 30px;
-            border-bottom-right-radius: 30px;
-        }
-        .header h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 8px; letter-spacing: -1px;}
-        .header p { font-size: 1.1rem; font-weight: 500; opacity: 0.9; }
-        
-        /* حاوية المحتوى */
-        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
-        
-        /* صندوق الملاحظات */
-        .notes-box { 
-            background-color: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(10px);
-            border-right: 5px solid var(--secondary); 
-            padding: 25px; 
-            border-radius: 12px; 
-            margin-bottom: 30px; 
-            box-shadow: 0 4px 15px rgba(0,0,0,0.03); 
-        }
-        .notes-title { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; font-weight: 700;}
-        .notes-box ul { list-style: none; padding-right: 0; color: var(--text-main); font-weight: 500; font-size: 1.05rem; line-height: 1.8; }
-        .notes-box li { position: relative; padding-right: 25px; margin-bottom: 12px; }
-        .notes-box li::before { content: "•"; color: var(--secondary); position: absolute; right: 0; font-size: 1.8rem; top: -6px; }
-        
-        /* زر التيليجرام الأوسط */
-        .small-tg-container { text-align: center; margin-bottom: 40px; }
-        .tg-small-btn { 
-            display: inline-flex; align-items: center; justify-content: center; gap: 10px; 
-            background: linear-gradient(135deg, #1da1f2, #0d8bd9); 
-            color: white; text-decoration: none; padding: 12px 30px; font-size: 1.05rem; 
-            font-weight: 700; border-radius: 50px; 
-            box-shadow: 0 4px 15px rgba(29, 161, 242, 0.4);
-            transition: all 0.3s ease;
-        }
-        .tg-small-btn:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(29, 161, 242, 0.6); }
-        .tg-small-btn svg { width: 20px; height: 20px; fill: currentColor; transform: scaleX(-1); }
-        
-        /* عنوان القسم */
-        .section-title { text-align: center; color: var(--primary-dark); font-size: 2.2rem; font-weight: 800; margin-bottom: 40px; position: relative;}
-        .section-title::after {
-            content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%);
-            width: 60px; height: 4px; background-color: var(--secondary); border-radius: 2px;
-        }
-        
-        /* شبكة البطاقات */
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; margin-bottom: 60px; }
-        
-        /* البطاقة المطورة */
-        .card { 
-            background-color: #ffffff; 
-            border-radius: 20px; 
-            padding: 30px 20px; 
-            position: relative; 
-            border: 1px solid rgba(0,0,0,0.04); 
-            box-shadow: 0 10px 30px rgba(0,0,0,0.04); 
-            display: flex; flex-direction: column; align-items: center; 
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+            box-shadow: 0 10px 25px -5px rgba(15, 118, 110, 0.4);
+            position: relative;
             overflow: hidden;
         }
-        .card:hover { 
-            transform: translateY(-10px); 
-            box-shadow: 0 20px 40px rgba(13, 148, 136, 0.12); 
-            border-color: rgba(13, 148, 136, 0.2);
-        }
-        
-        /* شارة العام */
-        .badge { 
-            position: absolute; top: 0; right: 0; 
-            background-color: var(--secondary); 
-            color: white; padding: 8px 18px; 
-            border-bottom-left-radius: 20px; 
-            font-size: 0.9rem; font-weight: 800; 
-        }
-        
-        /* أيقونة البطاقة */
-        .card-icon {
-            width: 70px; height: 70px;
-            background-color: #f0fdfa;
+        /* عنصر زخرفي في الهيدر */
+        .header::before {
+            content: ''; position: absolute; top: -50px; right: -50px;
+            width: 200px; height: 200px; background: rgba(255,255,255,0.1);
             border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 2rem;
-            margin-bottom: 20px;
-            transition: all 0.3s ease;
         }
-        .card:hover .card-icon {
-            background-color: var(--primary);
-            transform: scale(1.1) rotate(5deg);
+        .header h1 { font-size: 2.6rem; font-weight: 800; margin-bottom: 8px; position: relative; z-index: 1; letter-spacing: -1px;}
+        .header p { font-size: 1.1rem; font-weight: 500; color: #ccfbf1; position: relative; z-index: 1; }
+
+        /* صندوق الملاحظات (تصميم حديث) */
+        .notes-box { 
+            background-color: var(--card-bg);
+            border: 2px solid #e2e8f0;
+            padding: 20px 25px; 
+            border-radius: 16px; 
+            margin-bottom: 30px; 
+            box-shadow: 4px 4px 0px #e2e8f0; /* ظل حاد */
+            display: flex; gap: 15px; align-items: flex-start;
+        }
+        .notes-icon { font-size: 1.8rem; line-height: 1; }
+        .notes-content ul { list-style: none; color: var(--text-dark); font-weight: 500; font-size: 1rem; line-height: 1.8; }
+        .notes-content li { position: relative; padding-right: 20px; margin-bottom: 8px; }
+        .notes-content li::before { content: "•"; color: var(--accent); font-weight: bold; position: absolute; right: 0; font-size: 1.5rem; top: -4px; }
+        
+        /* أزرار التيليجرام العلوية */
+        .tg-top-wrapper { text-align: center; margin-bottom: 40px; }
+        .tg-top-btn { 
+            display: inline-flex; align-items: center; gap: 10px; 
+            background-color: #1da1f2; color: white; text-decoration: none; 
+            padding: 12px 25px; font-weight: 700; font-size: 1.05rem;
+            border-radius: 12px;
+            transition: all 0.2s;
+            box-shadow: 0 4px 0 #0d8bd9; /* ظل حاد للأسفل */
+        }
+        .tg-top-btn:hover { transform: translateY(2px); box-shadow: 0 2px 0 #0d8bd9; }
+        .tg-top-btn svg { width: 20px; height: 20px; fill: currentColor; transform: scaleX(-1); }
+        
+        /* عنوان القسم */
+        .section-title { 
+            text-align: right; /* محاذاة لليمين كأنها لوحة تحكم */
+            color: var(--text-dark); font-size: 1.8rem; font-weight: 800; 
+            margin-bottom: 25px; display: flex; align-items: center; gap: 10px;
+        }
+        .section-title::before { content: ''; display: block; width: 8px; height: 30px; background-color: var(--primary-light); border-radius: 4px; }
+        
+        /* شبكة البطاقات */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; margin-bottom: 60px; }
+        
+        /* البطاقة (تصميم Bento / Neo-brutalism) */
+        .card { 
+            background-color: var(--card-bg); 
+            border: 2px solid #e2e8f0;
+            border-radius: 16px; 
+            padding: 25px; 
+            display: flex; flex-direction: column;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+            box-shadow: 6px 6px 0px #e2e8f0; /* الظل الحاد المميز */
+            position: relative;
         }
         
-        /* عنوان البطاقة */
-        .card h3 { color: var(--text-main); font-size: 1.5rem; font-weight: 800; margin-bottom: 10px; text-align: center; }
+        .card:hover { 
+            transform: translate(-4px, -4px); 
+            box-shadow: 10px 10px 0px rgba(20, 184, 166, 0.2); /* يتمدد الظل عند التمرير */
+            border-color: var(--primary-light);
+        }
+        
+        /* شارة العام (أعلى اليسار) */
+        .badge { 
+            position: absolute; top: 0; left: 0; 
+            background-color: var(--accent); 
+            color: white; padding: 6px 16px; 
+            border-bottom-right-radius: 16px; border-top-left-radius: 14px;
+            font-size: 0.85rem; font-weight: 800; 
+        }
+        
+        /* رأس البطاقة (أيقونة + اسم الصف) */
+        .card-header { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; margin-top: 10px; }
+        .card-icon-box {
+            width: 50px; height: 50px;
+            background-color: #f0fdfa; color: var(--primary);
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 12px; font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+        .card:hover .card-icon-box { background-color: var(--primary); color: white; }
+        
+        .card h3 { color: var(--text-dark); font-size: 1.5rem; font-weight: 800; }
         
         /* تفاصيل البطاقة */
-        .card-details { color: var(--text-muted); font-size: 1rem; font-weight: 500; margin-bottom: 25px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .card-details { color: var(--text-muted); font-size: 0.95rem; font-weight: 500; margin-bottom: 25px; display: flex; align-items: center; gap: 8px; }
+        .card-details span { background: #f1f5f9; padding: 4px 10px; border-radius: 6px; font-size: 0.85rem; }
         
         /* زر عرض المواد */
         .btn { 
+            margin-top: auto; /* يدفع الزر للأسفل دائماً */
             width: 100%; 
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark)); 
+            background-color: var(--primary); 
             color: white; text-decoration: none; text-align: center; 
-            padding: 12px; border-radius: 12px; 
+            padding: 12px; border-radius: 10px; 
             font-weight: 700; font-size: 1.05rem; 
-            transition: all 0.3s; 
+            transition: background-color 0.2s; 
             display: flex; justify-content: center; align-items: center; gap: 8px;
-            box-shadow: 0 4px 10px rgba(13, 148, 136, 0.2);
+            border: none; cursor: pointer;
         }
-        .btn:hover { background: linear-gradient(135deg, var(--primary-dark), #042f2e); box-shadow: 0 6px 15px rgba(13, 148, 136, 0.4); }
+        .btn:hover { background-color: var(--primary-light); }
         
         /* زر التيليجرام الكبير في النهاية */
-        .telegram-section { text-align: center; margin-top: 20px; margin-bottom: 50px; }
+        .telegram-section { text-align: center; margin-top: 30px; margin-bottom: 50px; }
         .telegram-big-btn { 
             display: inline-flex; align-items: center; justify-content: center; gap: 12px; 
-            background: linear-gradient(135deg, #1da1f2, #0d8bd9); 
-            color: white; text-decoration: none; padding: 18px 50px; font-size: 1.3rem; 
-            font-weight: 800; border-radius: 50px; position: relative; 
-            animation: pulse-glow 2s infinite; transition: all 0.3s; 
-            box-shadow: 0 10px 25px rgba(29, 161, 242, 0.3);
+            background-color: #1da1f2; color: white; text-decoration: none; 
+            padding: 16px 45px; font-size: 1.2rem; font-weight: 800; 
+            border-radius: 16px; transition: all 0.3s;
+            box-shadow: 0 8px 0 #0d8bd9; /* ظل سميك حاد */
+            position: relative;
         }
-        .telegram-big-btn:hover { transform: scale(1.03); animation: none; box-shadow: 0 0 30px #1da1f2; }
-        .telegram-big-btn svg { width: 30px; height: 30px; fill: currentColor; transform: scaleX(-1); }
-        
-        /* حركة النبض */
-        @keyframes pulse-glow { 
-            0% { box-shadow: 0 0 0 0 rgba(29, 161, 242, 0.5); } 
-            70% { box-shadow: 0 0 0 20px rgba(29, 161, 242, 0); } 
-            100% { box-shadow: 0 0 0 0 rgba(29, 161, 242, 0); } 
-        }
+        .telegram-big-btn:hover { transform: translateY(4px); box-shadow: 0 4px 0 #0d8bd9; }
+        .telegram-big-btn svg { width: 26px; height: 26px; fill: currentColor; transform: scaleX(-1); }
         
         /* استجابة الجوال */
         @media (max-width: 600px) {
             .header h1 { font-size: 2rem; }
-            .section-title { font-size: 1.8rem; }
             .grid { grid-template-columns: 1fr; gap: 20px; }
-            .telegram-big-btn { font-size: 1.1rem; padding: 15px 30px; }
+            .telegram-big-btn { font-size: 1.05rem; padding: 15px 30px; width: 100%; box-sizing: border-box; }
+            .notes-box { flex-direction: column; gap: 10px; }
         }
     </style>
 </head>
@@ -181,98 +181,131 @@
 
     <div class="container">
         
+        <!-- الملاحظات -->
         <div class="notes-box">
-            <div class="notes-title"><span>📝 ملاحظات هامة</span></div>
-            <ul>
-                <li>هذه نماذج تكررت في العام الماضي، وهي ليست تسريبات</li>
-                <li>تدرب على جميع النماذج، سواءً كانت من إدارة التعليم التابعة لها أو غيرها، لضمان الحصول على أعلى درجة، وللاطلاع على جميع أنماط الأسئلة</li>
-                <li>لا تنسونا من صالح دعائكم</li>
-            </ul>
+            <div class="notes-icon">📌</div>
+            <div class="notes-content">
+                <ul>
+                    <li>هذه نماذج تكررت في العام الماضي، وهي ليست تسريبات</li>
+                    <li>تدرب على جميع النماذج لضمان الحصول على أعلى درجة، وللاطلاع على جميع أنماط الأسئلة</li>
+                    <li>لا تنسونا من صالح دعائكم</li>
+                </ul>
+            </div>
         </div>
 
-        <div class="small-tg-container">
-            <a href="https://t.me/oobcnc" target="_blank" class="tg-small-btn">
+        <!-- زر التيليجرام العلوي -->
+        <div class="tg-top-wrapper">
+            <a href="https://t.me/oobcnc" target="_blank" class="tg-top-btn">
                 <span>تابعنا على قناة التيليجرام</span>
                 <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.223-.548.223l.188-2.85 5.18-4.68c.223-.198-.054-.308-.346-.11l-6.4 4.03-2.76-.86c-.6-.188-.61-.6.125-.89l10.78-4.16c.5-.182.94.11.78.89z"/></svg>
             </a>
         </div>
 
-        <h2 class="section-title">اختر الصف الدراسي</h2>
+        <h2 class="section-title">الصفوف الدراسية</h2>
 
         <div class="grid">
             
-            <!-- 1. ثالث ابتدائي -->
+            <!-- ثالث ابتدائي -->
             <div class="card">
                 <div class="badge">1447هـ</div>
-                <div class="card-icon">🎒</div>
-                <h3>ثالث ابتدائي</h3>
-                <div class="card-details"><span>🏫</span> المرحلة الابتدائية</div>
-                <a href="grades/grade3" class="btn">عرض المواد <span>⬅</span></a>
+                <div class="card-header">
+                    <div class="card-icon-box">🎒</div>
+                    <h3>ثالث ابتدائي</h3>
+                </div>
+                <div class="card-details">
+                    <span>المرحلة الابتدائية</span>
+                </div>
+                <a href="grades/grade3" class="btn">عرض المواد</a>
             </div>
 
-            <!-- 2. رابع ابتدائي -->
+            <!-- رابع ابتدائي -->
             <div class="card">
                 <div class="badge">1447هـ</div>
-                <div class="card-icon">✏️</div>
-                <h3>رابع ابتدائي</h3>
-                <div class="card-details"><span>🏫</span> المرحلة الابتدائية</div>
-                <a href="grades/grade4" class="btn">عرض المواد <span>⬅</span></a>
+                <div class="card-header">
+                    <div class="card-icon-box">✏️</div>
+                    <h3>رابع ابتدائي</h3>
+                </div>
+                <div class="card-details">
+                    <span>المرحلة الابتدائية</span>
+                </div>
+                <a href="grades/grade4" class="btn">عرض المواد</a>
             </div>
 
-            <!-- 3. خامس ابتدائي -->
+            <!-- خامس ابتدائي -->
             <div class="card">
                 <div class="badge">1447هـ</div>
-                <div class="card-icon">📚</div>
-                <h3>خامس ابتدائي</h3>
-                <div class="card-details"><span>🏫</span> المرحلة الابتدائية</div>
-                <a href="grades/grade5" class="btn">عرض المواد <span>⬅</span></a>
+                <div class="card-header">
+                    <div class="card-icon-box">📚</div>
+                    <h3>خامس ابتدائي</h3>
+                </div>
+                <div class="card-details">
+                    <span>المرحلة الابتدائية</span>
+                </div>
+                <a href="grades/grade5" class="btn">عرض المواد</a>
             </div>
 
-            <!-- 4. سادس ابتدائي -->
+            <!-- سادس ابتدائي -->
             <div class="card">
                 <div class="badge">1447هـ</div>
-                <div class="card-icon">🎓</div>
-                <h3>سادس ابتدائي</h3>
-                <div class="card-details"><span>🏫</span> المرحلة الابتدائية</div>
-                <a href="grades/grade6" class="btn">عرض المواد <span>⬅</span></a>
+                <div class="card-header">
+                    <div class="card-icon-box">🎓</div>
+                    <h3>سادس ابتدائي</h3>
+                </div>
+                <div class="card-details">
+                    <span>المرحلة الابتدائية</span>
+                </div>
+                <a href="grades/grade6" class="btn">عرض المواد</a>
             </div>
 
-            <!-- 5. أول متوسط -->
+            <!-- أول متوسط -->
             <div class="card">
                 <div class="badge">1447هـ</div>
-                <div class="card-icon">🔬</div>
-                <h3>أول متوسط</h3>
-                <div class="card-details"><span>🏫</span> المرحلة المتوسطة</div>
-                <a href="grades/grade7" class="btn">عرض المواد <span>⬅</span></a>
+                <div class="card-header">
+                    <div class="card-icon-box">🔬</div>
+                    <h3>أول متوسط</h3>
+                </div>
+                <div class="card-details">
+                    <span>المرحلة المتوسطة</span>
+                </div>
+                <a href="grades/grade7" class="btn">عرض المواد</a>
             </div>
 
-            <!-- 6. ثاني متوسط -->
+            <!-- ثاني متوسط -->
             <div class="card">
                 <div class="badge">1447هـ</div>
-                <div class="card-icon">📐</div>
-                <h3>ثاني متوسط</h3>
-                <div class="card-details"><span>🏫</span> المرحلة المتوسطة</div>
-                <a href="grades/grade8" class="btn">عرض المواد <span>⬅</span></a>
+                <div class="card-header">
+                    <div class="card-icon-box">📐</div>
+                    <h3>ثاني متوسط</h3>
+                </div>
+                <div class="card-details">
+                    <span>المرحلة المتوسطة</span>
+                </div>
+                <a href="grades/grade8" class="btn">عرض المواد</a>
             </div>
 
-            <!-- 7. ثالث متوسط -->
+            <!-- ثالث متوسط -->
             <div class="card">
                 <div class="badge">1447هـ</div>
-                <div class="card-icon">🏆</div>
-                <h3>ثالث متوسط</h3>
-                <div class="card-details"><span>🏫</span> المرحلة المتوسطة</div>
-                <a href="grades/grade9" class="btn">عرض المواد <span>⬅</span></a>
+                <div class="card-header">
+                    <div class="card-icon-box">🏆</div>
+                    <h3>ثالث متوسط</h3>
+                </div>
+                <div class="card-details">
+                    <span>المرحلة المتوسطة</span>
+                </div>
+                <a href="grades/grade9" class="btn">عرض المواد</a>
             </div>
 
-        </div> <!-- تم إغلاق وسم الشبكة هنا بشكل صحيح -->
+        </div>
 
-        <!-- زر التيليجرام الكبير في النهاية -->
+        <!-- زر التيليجرام السفلي -->
         <div class="telegram-section">
             <a href="https://t.me/oobcnc" target="_blank" class="telegram-big-btn">
-                <span>انضم الى قناتنا تيليجرام</span>
+                <span>انضم الى قناتنا في تيليجرام</span>
                 <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.223-.548.223l.188-2.85 5.18-4.68c.223-.198-.054-.308-.346-.11l-6.4 4.03-2.76-.86c-.6-.188-.61-.6.125-.89l10.78-4.16c.5-.182.94.11.78.89z"/></svg>
             </a>
         </div>
+        
     </div>
 
 </body>
