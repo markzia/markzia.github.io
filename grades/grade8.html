@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مواد الصف الثاني المتوسط - اختبارات مركزية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* إعدادات عامة */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+        body { background-color: #fafafa; color: #333; padding-bottom: 50px; }
+        
+        /* الشريط العلوي (الهيدر) */
+        .header { background-color: #0c7c7c; color: white; text-align: center; padding: 25px 20px; margin-bottom: 25px; }
+        .header h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 5px; }
+        .header p { font-size: 1.1rem; font-weight: 700; }
+
+        /* حاوية المحتوى */
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+        
+        /* زر العودة */
+        .back-btn { display: inline-block; margin-bottom: 20px; color: #0c7c7c; text-decoration: none; font-weight: 700; font-size: 1.1rem; background: #e0f2f1; padding: 8px 15px; border-radius: 6px; transition: background 0.3s; }
+        .back-btn:hover { background: #b2dfdb; }
+
+        /* صندوق الملاحظات */
+        .notes-box { background-color: #fffdf5; border-right: 5px solid #f0a500; padding: 20px; border-radius: 4px; margin-bottom: 30px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .notes-title { color: #888; font-size: 0.9rem; margin-bottom: 15px; display: flex; align-items: center; gap: 5px;}
+        .notes-box ul { list-style: none; color: #444; font-weight: 700; font-size: 1.05rem; line-height: 1.8; padding-right: 20px;}
+        .notes-box li { margin-bottom: 10px; position: relative;}
+        .notes-box li::before { content: "•"; color: #444; position: absolute; right: -15px; font-size: 1.5rem; top: -4px; }
+
+        /* عنوان القسم */
+        .section-title { text-align: center; color: #0c7c7c; font-size: 2rem; font-weight: 800; margin-bottom: 30px; }
+
+        /* شبكة بطاقات المواد */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; margin-bottom: 50px; }
+        
+        /* البطاقة */
+        .card { background-color: white; border-radius: 12px; padding: 25px; position: relative; border: 1px solid #e0e0e0; box-shadow: 0 5px 15px rgba(0,0,0,0.04); display: flex; flex-direction: column; align-items: center; transition: all 0.3s ease; }
+        .card:hover { transform: translateY(-5px); border-color: #0c7c7c; box-shadow: 0 12px 25px rgba(12, 124, 124, 0.15); }
+        
+        /* شارة العام */
+        .badge { position: absolute; top: 15px; left: 15px; background-color: #f0a500; color: white; padding: 5px 15px; border-radius: 6px; font-size: 0.9rem; font-weight: 800; }
+        
+        /* تفاصيل البطاقة */
+        .card h3 { color: #0c7c7c; font-size: 1.5rem; font-weight: 800; margin-top: 15px; margin-bottom: 10px; }
+        .card-details { color: #777; font-size: 1rem; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; gap: 5px;}
+        
+        /* الزر داخل البطاقة */
+        .btn { width: 100%; background-color: #0c7c7c; color: white; text-decoration: none; text-align: center; padding: 12px; border-radius: 8px; font-weight: 700; font-size: 1.1rem; transition: background-color 0.2s; display: block; }
+        .btn:hover { background-color: #095a5a; }
+
+        /* استجابة الجوال */
+        @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } .header h1 { font-size: 1.8rem; } }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <h1>اختبارات مركزية</h1>
+        <p>مواد الصف الثاني المتوسط</p>
+    </header>
+
+    <div class="container">
+        <!-- زر العودة للصفحة الرئيسية -->
+        <a href="https://markzia.github.io" class="back-btn">⬅ العودة للصفوف</a>
+
+        <!-- صندوق الملاحظات -->
+        <div class="notes-box">
+            <div class="notes-title"><span>ملاحظات هامة 📝</span></div>
+            <ul>
+                <li>هذه نماذج تكررت في العام الماضي، وهي ليست تسريبات</li>
+                <li>تدرب على جميع النماذج لضمان الحصول على أعلى درجة</li>
+                <li>لا تنسونا من صالح دعائكم</li>
+            </ul>
+        </div>
+
+        <h2 class="section-title">اختر المادة الدراسية</h2>
+
+        <div class="grid">
+            
+            <!-- مادة الرياضيات -->
+            <div class="card">
+                <div class="badge">1447هـ</div>
+                <h3>الرياضيات</h3>
+                <div class="card-details"><span>🏫</span> الصف: ثاني متوسط</div>
+                <a href="grade8-math" class="btn">عرض النماذج</a>
+            </div>
+
+            <!-- مادة اللغة العربية (لغتي) -->
+            <div class="card">
+                <div class="badge">1447هـ</div>
+                <h3>اللغة العربية (لغتي)</h3>
+                <div class="card-details"><span>🏫</span> الصف: ثاني متوسط</div>
+                <a href="grade8-arabic" class="btn">عرض النماذج</a>
+            </div>
+
+            <!-- مادة العلوم -->
+            <div class="card">
+                <div class="badge">1447هـ</div>
+                <h3>العلوم</h3>
+                <div class="card-details"><span>🏫</span> الصف: ثاني متوسط</div>
+                <!-- ملاحظة: يجب إنشاء ملف grade8-science.html لاحقاً -->
+                <a href="grade8-science" class="btn">عرض النماذج</a>
+            </div>
+
+            <!-- مادة اللغة الإنجليزية -->
+            <div class="card">
+                <div class="badge">1447هـ</div>
+                <h3>اللغة الإنجليزية</h3>
+                <div class="card-details"><span>🏫</span> الصف: ثاني متوسط</div>
+                <!-- ملاحظة: يجب إنشاء ملف grade8-english.html لاحقاً -->
+                <a href="grade8-english" class="btn">عرض النماذج</a>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
