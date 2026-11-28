@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>اختبارات مركزية - أكبر أرشيف للاختبارات الوزارية</title>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
     
     <style>
         /* إعدادات عامة */
@@ -50,10 +50,10 @@
             border-radius: 50%;
         }
 
-        /* تأثير اللمعان على العنوان الرئيسي */
+        /* العنوان الرئيسي: كبير وواضح مع تأثير اللمعان */
         .header h1 { 
-            font-size: 2.6rem; 
-            font-weight: 800; 
+            font-size: 3rem; /* تكبير الخط */
+            font-weight: 900; /* زيادة سماكة الخط */
             margin-bottom: 8px; 
             position: relative; 
             z-index: 1; 
@@ -65,9 +65,11 @@
             -webkit-background-clip: text;
             background-clip: text;
             animation: shine 3s linear infinite;
+            /* إضافة ظل خفيف لزيادة الوضوح */
+            text-shadow: 0px 2px 4px rgba(0,0,0,0.1);
         }
         
-        .header p { font-size: 1.1rem; font-weight: 500; color: #ccfbf1; position: relative; z-index: 1; }
+        .header p { font-size: 1.15rem; font-weight: 500; color: #ccfbf1; position: relative; z-index: 1; }
 
         /* تأثير حركة اللمعان */
         @keyframes shine {
@@ -95,9 +97,9 @@
             display: inline-flex; align-items: center; gap: 10px; 
             background-color: #1da1f2; color: white; text-decoration: none; 
             padding: 12px 25px; font-weight: 700; font-size: 1.05rem;
-            border-radius: 50px; /* جعله دائري */
+            border-radius: 50px; 
             transition: all 0.2s;
-            animation: pulse-glow 2s infinite; /* تأثير النبض */
+            animation: pulse-glow 2s infinite;
         }
         .tg-top-btn:hover { 
             animation: none; 
@@ -109,7 +111,7 @@
         /* عنوان القسم */
         .section-title { 
             text-align: right;
-            color: var(--text-dark); font-size: 1.8rem; font-weight: 800; 
+            color: var(--text-dark); font-size: 2rem; font-weight: 800; 
             margin-bottom: 25px; display: flex; align-items: center; gap: 10px;
         }
         .section-title::before { content: ''; display: block; width: 8px; height: 30px; background-color: var(--primary-light); border-radius: 4px; }
@@ -127,7 +129,7 @@
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
             box-shadow: 6px 6px 0px #e2e8f0; 
             position: relative;
-            overflow: hidden; /* لمنع خروج تأثير اللمعان */
+            overflow: hidden; 
         }
         
         .card:hover { 
@@ -149,25 +151,26 @@
         /* رأس البطاقة */
         .card-header { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; margin-top: 10px; }
         .card-icon-box {
-            width: 50px; height: 50px;
+            width: 55px; height: 55px;
             background-color: #f0fdfa; color: var(--primary);
             display: flex; align-items: center; justify-content: center;
-            border-radius: 12px; font-size: 1.5rem;
+            border-radius: 12px; font-size: 1.7rem;
             transition: all 0.3s;
         }
         .card:hover .card-icon-box { background-color: var(--primary); color: white; }
         
-        /* تأثير اللمعان على عناوين الصفوف */
+        /* عناوين الصفوف: كبيرة وواضحة مع تأثير اللمعان */
         .card h3 { 
-            font-size: 1.5rem; 
-            font-weight: 800; 
+            font-size: 1.8rem; /* تكبير الخط */
+            font-weight: 900; /* زيادة سماكة الخط */
             /* كود اللمعان */
-            background: linear-gradient(to left, #1e293b 20%, #14b8a6 40%, #14b8a6 60%, #1e293b 80%);
+            background: linear-gradient(to left, #1e293b 20%, #0d9488 40%, #0d9488 60%, #1e293b 80%);
             background-size: 200% auto;
             color: transparent;
             -webkit-background-clip: text;
             background-clip: text;
             animation: shine 4s linear infinite;
+            text-shadow: 0px 1px 2px rgba(0,0,0,0.05);
         }
         
         /* تفاصيل البطاقة */
@@ -180,8 +183,8 @@
             width: 100%; 
             background-color: var(--primary); 
             color: white; text-decoration: none; text-align: center; 
-            padding: 12px; border-radius: 10px; 
-            font-weight: 700; font-size: 1.05rem; 
+            padding: 14px; border-radius: 10px; 
+            font-weight: 800; font-size: 1.1rem; 
             transition: background-color 0.2s; 
             display: flex; justify-content: center; align-items: center; gap: 8px;
             border: none; cursor: pointer;
@@ -193,11 +196,11 @@
         .telegram-big-btn { 
             display: inline-flex; align-items: center; justify-content: center; gap: 12px; 
             background-color: #1da1f2; color: white; text-decoration: none; 
-            padding: 18px 45px; font-size: 1.2rem; font-weight: 800; 
-            border-radius: 50px; /* جعله دائري */
+            padding: 18px 45px; font-size: 1.25rem; font-weight: 800; 
+            border-radius: 50px;
             transition: all 0.3s;
             position: relative;
-            animation: pulse-glow 2s infinite; /* تأثير النبض */
+            animation: pulse-glow 2s infinite;
         }
         .telegram-big-btn:hover { 
             animation: none; 
@@ -215,11 +218,12 @@
 
         /* استجابة الجوال */
         @media (max-width: 600px) {
-            .header h1 { font-size: 2rem; }
+            .header h1 { font-size: 2.2rem; }
+            .section-title { font-size: 1.6rem; }
             .grid { grid-template-columns: 1fr; gap: 20px; }
             .telegram-big-btn { font-size: 1.05rem; padding: 15px 30px; width: 100%; box-sizing: border-box; }
             .notes-box { flex-direction: column; gap: 10px; }
-            .card h3 { font-size: 1.3rem; }
+            .card h3 { font-size: 1.5rem; }
         }
     </style>
 </head>
