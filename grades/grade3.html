@@ -4,88 +4,93 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>مواد الصف الثالث الابتدائي - اختبارات مركزية</title>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
     <style>
+        :root { --bg: #f1f5f9; --primary: #0f766e; --primary-light: #14b8a6; --accent: #f59e0b; --text-dark: #1e293b; --text-muted: #64748b; --card-bg: #ffffff; }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
-        body { background-color: #fafafa; color: #333; padding-bottom: 50px; }
-        
-        .header { background-color: #0c7c7c; color: white; text-align: center; padding: 25px 20px; margin-bottom: 25px; }
-        .header h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 5px; }
-        .header p { font-size: 1.1rem; font-weight: 700; }
-
-        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
-        
-        .back-btn { display: inline-block; margin-bottom: 20px; color: #0c7c7c; text-decoration: none; font-weight: 700; font-size: 1.1rem; background: #e0f2f1; padding: 8px 15px; border-radius: 6px; transition: background 0.3s; }
-        .back-btn:hover { background: #b2dfdb; }
-
-        .notes-box { background-color: #fffdf5; border-right: 5px solid #f0a500; padding: 20px; border-radius: 4px; margin-bottom: 30px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-        .notes-title { color: #888; font-size: 0.9rem; margin-bottom: 15px; display: flex; align-items: center; gap: 5px;}
-        .notes-box ul { list-style: none; color: #444; font-weight: 700; font-size: 1.05rem; line-height: 1.8; padding-right: 20px;}
-        .notes-box li { margin-bottom: 10px; position: relative;}
-        .notes-box li::before { content: "•"; color: #444; position: absolute; right: -15px; font-size: 1.5rem; top: -4px; }
-
-        .section-title { text-align: center; color: #0c7c7c; font-size: 2rem; font-weight: 800; margin-bottom: 30px; }
-
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; margin-bottom: 50px; }
-        
-        .card { background-color: white; border-radius: 12px; padding: 25px; position: relative; border: 1px solid #e0e0e0; box-shadow: 0 5px 15px rgba(0,0,0,0.04); display: flex; flex-direction: column; align-items: center; transition: all 0.3s ease; }
-        .card:hover { transform: translateY(-5px); border-color: #0c7c7c; box-shadow: 0 12px 25px rgba(12, 124, 124, 0.15); }
-        
-        .badge { position: absolute; top: 15px; left: 15px; background-color: #f0a500; color: white; padding: 5px 15px; border-radius: 6px; font-size: 0.9rem; font-weight: 800; }
-        
-        .card h3 { color: #0c7c7c; font-size: 1.5rem; font-weight: 800; margin-top: 15px; margin-bottom: 10px; }
-        .card-details { color: #777; font-size: 1rem; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; gap: 5px;}
-        
-        .btn { width: 100%; background-color: #0c7c7c; color: white; text-decoration: none; text-align: center; padding: 12px; border-radius: 8px; font-weight: 700; font-size: 1.1rem; transition: background-color 0.2s; display: block; }
-        .btn:hover { background-color: #095a5a; }
-
-        @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } .header h1 { font-size: 1.8rem; } }
+        body { background-color: var(--bg); color: var(--text-dark); padding-bottom: 50px; background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 24px 24px; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        .header { background: var(--primary); color: white; text-align: center; padding: 40px 20px 50px 20px; margin-bottom: 30px; border-bottom-left-radius: 40px; border-bottom-right-radius: 40px; box-shadow: 0 10px 25px -5px rgba(15, 118, 110, 0.4); position: relative; overflow: hidden; }
+        .header::before { content: ''; position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; background: rgba(255,255,255,0.1); border-radius: 50%; }
+        .header h1 { font-size: 3rem; font-weight: 900; margin-bottom: 8px; position: relative; z-index: 1; line-height: 1.4; padding-top: 10px; background: linear-gradient(to left, #ffffff 20%, #99f6e4 40%, #99f6e4 60%, #ffffff 80%); background-size: 200% auto; color: transparent; -webkit-background-clip: text; background-clip: text; animation: shine 3s linear infinite; }
+        .header p { font-size: 1.15rem; font-weight: 500; color: #ccfbf1; position: relative; z-index: 1; }
+        @keyframes shine { to { background-position: -200% center; } }
+        .back-wrapper { margin-bottom: 25px; }
+        .back-btn { display: inline-flex; align-items: center; gap: 8px; background-color: var(--card-bg); color: var(--primary); text-decoration: none; font-weight: 700; font-size: 1.05rem; padding: 10px 20px; border-radius: 12px; border: 2px solid #e2e8f0; box-shadow: 4px 4px 0px #e2e8f0; transition: all 0.3s ease; }
+        .back-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0px var(--primary-light); border-color: var(--primary-light); }
+        .notes-box { background-color: var(--card-bg); border: 2px solid #e2e8f0; padding: 20px 25px; border-radius: 16px; margin-bottom: 30px; box-shadow: 4px 4px 0px #e2e8f0; display: flex; gap: 15px; align-items: flex-start; }
+        .notes-icon { font-size: 1.8rem; line-height: 1; }
+        .notes-content ul { list-style: none; color: var(--text-dark); font-weight: 500; font-size: 1rem; line-height: 1.8; }
+        .notes-content li { position: relative; padding-right: 20px; margin-bottom: 8px; }
+        .notes-content li::before { content: "•"; color: var(--accent); font-weight: bold; position: absolute; right: 0; font-size: 1.5rem; top: -4px; }
+        .section-title { text-align: right; color: var(--text-dark); font-size: 2rem; font-weight: 800; margin-bottom: 25px; display: flex; align-items: center; gap: 10px; }
+        .section-title::before { content: ''; display: block; width: 8px; height: 30px; background-color: var(--primary-light); border-radius: 4px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; margin-bottom: 60px; }
+        .card { background-color: var(--card-bg); border: 2px solid #e2e8f0; border-radius: 16px; padding: 25px; display: flex; flex-direction: column; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 6px 6px 0px #e2e8f0; position: relative; overflow: hidden; }
+        .card:hover { transform: translate(-4px, -4px); box-shadow: 10px 10px 0px rgba(20, 184, 166, 0.2); border-color: var(--primary-light); }
+        .badge { position: absolute; top: 0; left: 0; background-color: var(--accent); color: white; padding: 6px 16px; border-bottom-right-radius: 16px; border-top-left-radius: 14px; font-size: 0.85rem; font-weight: 800; z-index: 2; }
+        .card-header { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; margin-top: 10px; }
+        .card-icon-box { width: 55px; height: 55px; background-color: #f0fdfa; color: var(--primary); display: flex; align-items: center; justify-content: center; border-radius: 12px; font-size: 1.7rem; transition: all 0.3s; }
+        .card:hover .card-icon-box { background-color: var(--primary); color: white; }
+        .card h3 { font-size: 1.8rem; font-weight: 900; line-height: 1.4; padding-top: 5px; background: linear-gradient(to left, #1e293b 20%, #0d9488 40%, #0d9488 60%, #1e293b 80%); background-size: 200% auto; color: transparent; -webkit-background-clip: text; background-clip: text; animation: shine 4s linear infinite; }
+        .card-details { color: var(--text-muted); font-size: 0.95rem; font-weight: 500; margin-bottom: 25px; display: flex; align-items: center; gap: 8px; }
+        .card-details span { background: #f1f5f9; padding: 4px 10px; border-radius: 6px; font-size: 0.85rem; }
+        .btn { margin-top: auto; width: 100%; background-color: var(--primary); color: white; text-decoration: none; text-align: center; padding: 14px; border-radius: 10px; font-weight: 800; font-size: 1.1rem; transition: background-color 0.2s; display: flex; justify-content: center; align-items: center; gap: 8px; border: none; cursor: pointer; }
+        .btn:hover { background-color: var(--primary-light); }
+        .telegram-section { text-align: center; margin-top: 30px; margin-bottom: 50px; }
+        .telegram-big-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; background-color: #1da1f2; color: white; text-decoration: none; padding: 18px 45px; font-size: 1.25rem; font-weight: 800; border-radius: 50px; transition: all 0.3s; position: relative; animation: pulse-glow 2s infinite; }
+        .telegram-big-btn:hover { animation: none; box-shadow: 0 0 25px #1da1f2; transform: scale(1.05); }
+        .telegram-big-btn svg { width: 26px; height: 26px; fill: currentColor; transform: scaleX(-1); }
+        @keyframes pulse-glow { 0% { box-shadow: 0 0 0 0 rgba(29, 161, 242, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(29, 161, 242, 0); } 100% { box-shadow: 0 0 0 0 rgba(29, 161, 242, 0); } }
+        @media (max-width: 600px) { .header h1 { font-size: 2.2rem; } .grid { grid-template-columns: 1fr; gap: 20px; } .telegram-big-btn { font-size: 1.05rem; padding: 15px 30px; width: 100%; } .card h3 { font-size: 1.5rem; } }
     </style>
 </head>
 <body>
-
     <header class="header">
-        <!-- النص فقط بدون رابط -->
         <h1>اختبارات مركزية</h1>
         <p>مواد الصف الثالث الابتدائي</p>
     </header>
-
     <div class="container">
-        <!-- زر العودة للصفحة الرئيسية -->
-        <a href="https://markzia.github.io" class="back-btn">⬅ العودة للصفوف</a>
-
+        <div class="back-wrapper"><a href="https://markzia.github.io" class="back-btn">⬅ العودة للصفوف</a></div>
         <div class="notes-box">
-            <div class="notes-title"><span>ملاحظات هامة 📝</span></div>
-            <ul>
-                <li>هذه نماذج تكررت في العام الماضي، وهي ليست تسريبات</li>
-                <li>تدرب على جميع النماذج لضمان الحصول على أعلى درجة</li>
-                <li>لا تنسونا من صالح دعائكم</li>
-            </ul>
+            <div class="notes-icon">📌</div>
+            <div class="notes-content">
+                <ul>
+                    <li>هذه نماذج تكررت في العام الماضي، وهي ليست تسريبات</li>
+                    <li>تدرب على جميع النماذج لضمان الحصول على أعلى درجة</li>
+                </ul>
+            </div>
         </div>
-
         <h2 class="section-title">اختر المادة الدراسية</h2>
-
         <div class="grid">
-            
-            <!-- مادة الرياضيات -->
+            <!-- الرياضيات -->
             <div class="card">
                 <div class="badge">1447هـ</div>
-                <h3>الرياضيات</h3>
-                <div class="card-details"><span>🏫</span> الصف: ثالث ابتدائي</div>
+                <div class="card-header"><div class="card-icon-box">📐</div><h3>الرياضيات</h3></div>
+                <div class="card-details"><span>الصف: ثالث ابتدائي</span></div>
                 <a href="grade3-math" class="btn">عرض النماذج</a>
             </div>
-
-            <!-- مادة اللغة العربية -->
+            <!-- لغتي -->
             <div class="card">
                 <div class="badge">1447هـ</div>
-                <h3>اللغة العربية</h3>
-                <div class="card-details"><span>🏫</span> الصف: ثالث ابتدائي</div>
+                <div class="card-header"><div class="card-icon-box">📖</div><h3>لغة عربية (لغتي)</h3></div>
+                <div class="card-details"><span>الصف: ثالث ابتدائي</span></div>
                 <a href="grade3-arabic" class="btn">عرض النماذج</a>
             </div>
-            
+            <!-- العلوم -->
+            <div class="card">
+                <div class="badge">1447هـ</div>
+                <div class="card-header"><div class="card-icon-box">🔬</div><h3>العلوم</h3></div>
+                <div class="card-details"><span>الصف: ثالث ابتدائي</span></div>
+                <a href="grade3-science" class="btn">عرض النماذج</a>
+            </div>
+        </div>
+        <div class="telegram-section">
+            <a href="https://t.me/oobcnc" target="_blank" class="telegram-big-btn">
+                <span>باقي النماذج على التليجرام</span>
+                <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.223-.548.223l.188-2.85 5.18-4.68c.223-.198-.054-.308-.346-.11l-6.4 4.03-2.76-.86c-.6-.188-.61-.6.125-.89l10.78-4.16c.5-.182.94.11.78.89z"/></svg>
+            </a>
         </div>
     </div>
-
 </body>
 </html>
